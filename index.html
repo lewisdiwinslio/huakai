@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Huaka‘i</title>
+<meta name="description" content="Huaka‘i is a two-player island card game played at one shared table from two phones, or by passing one phone. Its eight suits are the eight main Hawaiian islands, each with its own kapa-cloth pattern, plus original cards: Pele, Wa‘a, Nalu, Ho‘okupu, Kapu and the Ānuenue rainbow wild. Players match an island, its neighbor in the chain, or the number, and lay twins and lei runs to empty their hand first.">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#F2ECE1"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png">
+<style>@font-face{font-family:"Alfa Slab One";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/alfa-slab-one-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Alfa Slab One";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/alfa-slab-one-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Nunito";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/nunito-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Nunito";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/nunito-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Nunito";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/nunito-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Nunito";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/nunito-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Nunito";font-style:normal;font-weight:800;font-display:swap;src:url(fonts/nunito-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Nunito";font-style:normal;font-weight:800;font-display:swap;src:url(fonts/nunito-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}</style>
+<style>
+:root{color-scheme:light;--bg:#F2ECE1;--ink:#2B3D40;--mut:#69766f;--teal:#2E5A5F;--coral:#C95B4E;--line:rgba(43,61,64,.13);--paper:#FBF7EF}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;min-height:100vh;background:radial-gradient(80% 60% at 50% 38%,#FAF6EE 0%,var(--bg) 60%,#E8DFCF 100%) fixed;color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;font-weight:600;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+h1,h2{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.1;margin:0}
+b{font-weight:800}
+.btn{min-height:46px;padding:10px 20px;border-radius:999px;background:var(--teal);color:var(--paper);font-weight:800}
+.btn.ghost{background:rgba(255,255,255,.6);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+.mut{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="k-hi" width="12" height="14" patternUnits="userSpaceOnUse"><g fill="currentColor"><path d="M0,7 L3,0 L6,7 L9,0 L12,7Z" /><rect y="9" width="12" height="1.2"/><path d="M0,14 L3,10.5 L6,14 L9,10.5 L12,14Z" opacity=".55"/></g></pattern><pattern id="k-ma" width="12" height="9" patternUnits="userSpaceOnUse"><g fill="currentColor"><path d="M0,6 L6,1 L12,6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M0,9 L6,4 L12,9" fill="none" stroke="currentColor" stroke-width=".7" opacity=".6"/></g></pattern><pattern id="k-oa" width="12" height="16" patternUnits="userSpaceOnUse"><g fill="currentColor"><path d="M6,1 L11,8 L6,15 L1,8Z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M6,5.5 L8.5,8 L6,10.5 L3.5,8Z"/><circle cx="0" cy="0" r="1"/><circle cx="12" cy="0" r="1"/><circle cx="0" cy="16" r="1"/><circle cx="12" cy="16" r="1"/></g></pattern><pattern id="k-ka" width="10" height="20" patternUnits="userSpaceOnUse"><g fill="currentColor"><rect width="10" height="1.4"/><rect y="4" width="10" height="1.4"/><path d="M0,5.4 L2.5,10 L5,5.4 L7.5,10 L10,5.4Z" opacity=".85"/><rect y="13" width="10" height=".7" opacity=".6"/><g opacity=".7"><rect x="1" y="15.5" width="1.2" height="3"/><rect x="4.4" y="15.5" width="1.2" height="3"/><rect x="7.8" y="15.5" width="1.2" height="3"/></g></g></pattern><pattern id="k-mo" width="10" height="10" patternUnits="userSpaceOnUse"><g fill="currentColor"><path d="M5,1.5 V8.5 M1.5,5 H8.5" stroke="currentColor" stroke-width="1.3"/><circle cx="0" cy="0" r="1.1"/><circle cx="10" cy="0" r="1.1"/><circle cx="0" cy="10" r="1.1"/><circle cx="10" cy="10" r="1.1"/></g></pattern><pattern id="k-la" width="14" height="14" patternUnits="userSpaceOnUse"><g fill="currentColor"><path d="M7,.8 L13.2,7 L7,13.2 L.8,7Z" fill="none" stroke="currentColor" stroke-width="1"/><path d="M7,3.6 L10.4,7 L7,10.4 L3.6,7Z" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="7" cy="7" r="1.1"/></g></pattern><pattern id="k-kh" width="12" height="12" patternUnits="userSpaceOnUse"><g fill="currentColor"><path d="M0,0 L6,6 L0,12Z M12,0 L6,6 L12,12Z"/></g></pattern><pattern id="k-ni" width="10" height="12" patternUnits="userSpaceOnUse"><g fill="currentColor"><rect width="10" height="1"/><circle cx="2.5" cy="4" r="1.1"/><circle cx="7.5" cy="4" r="1.1"/><rect y="7" width="10" height="2.2" opacity=".8"/><circle cx="5" cy="11" r=".7" opacity=".7"/></g></pattern></defs><symbol id="i-chain" viewBox="0 0 60 100"><path d="M19.28,6.69 C19.34,6.43 18.87,6.06 18.44,6.00 C18.01,5.94 17.34,6.20 16.73,6.30 C16.12,6.40 15.19,6.38 14.79,6.60 C14.40,6.82 14.11,7.39 14.37,7.60 C14.63,7.81 15.75,7.87 16.37,7.86 C16.99,7.86 17.60,7.76 18.08,7.56 C18.57,7.37 19.22,6.95 19.28,6.69Z"/><path d="M22.42,9.44 C22.80,9.09 23.58,9.01 24.25,9.03 C24.93,9.04 25.75,9.06 26.46,9.52 C27.17,9.98 28.22,11.07 28.51,11.80 C28.81,12.53 28.61,13.33 28.22,13.92 C27.83,14.51 26.93,15.15 26.19,15.34 C25.44,15.53 24.36,15.43 23.74,15.07 C23.11,14.70 22.74,13.80 22.44,13.14 C22.14,12.48 21.94,11.73 21.94,11.11 C21.94,10.49 22.03,9.79 22.42,9.44Z"/><path d="M32.10,31.70 C32.69,31.54 34.06,32.20 34.84,32.54 C35.62,32.87 36.48,33.02 36.76,33.69 C37.04,34.37 36.61,35.65 36.51,36.60 C36.41,37.55 36.37,38.52 36.16,39.40 C35.96,40.27 35.79,41.63 35.28,41.84 C34.78,42.06 33.65,41.25 33.13,40.68 C32.62,40.11 32.63,39.07 32.20,38.42 C31.77,37.78 30.79,37.39 30.54,36.82 C30.29,36.26 30.57,35.59 30.69,35.03 C30.81,34.47 31.04,34.03 31.27,33.47 C31.51,32.92 31.51,31.85 32.10,31.70Z"/><path d="M36.70,47.58 C36.93,47.31 37.61,46.87 38.09,47.16 C38.57,47.45 39.09,48.77 39.59,49.32 C40.09,49.87 40.81,50.15 41.07,50.47 C41.32,50.79 40.80,50.71 41.11,51.26 C41.42,51.80 42.67,53.19 42.92,53.76 C43.17,54.32 43.03,54.65 42.62,54.65 C42.21,54.64 41.09,54.30 40.45,53.71 C39.81,53.12 39.39,51.91 38.76,51.10 C38.14,50.28 37.05,49.40 36.71,48.82 C36.37,48.23 36.47,47.86 36.70,47.58Z"/><path d="M35.48,54.06 C35.80,53.73 36.68,53.84 37.17,53.98 C37.66,54.12 38.29,54.41 38.44,54.90 C38.59,55.39 38.34,56.54 38.04,56.91 C37.75,57.28 37.15,57.26 36.68,57.11 C36.20,56.95 35.40,56.46 35.20,55.96 C35.00,55.45 35.15,54.39 35.48,54.06Z"/><path d="M40.51,56.96 C40.94,56.74 41.93,56.57 42.33,56.77 C42.72,56.96 42.89,57.64 42.89,58.12 C42.88,58.61 42.05,59.19 42.30,59.68 C42.56,60.17 43.90,60.31 44.43,61.07 C44.97,61.82 45.31,63.27 45.51,64.23 C45.71,65.18 45.85,66.19 45.63,66.80 C45.41,67.42 44.79,67.91 44.19,67.90 C43.59,67.88 42.83,67.33 42.04,66.73 C41.25,66.14 39.83,64.97 39.43,64.33 C39.04,63.69 39.38,63.38 39.67,62.88 C39.96,62.38 41.06,61.77 41.15,61.34 C41.24,60.91 40.46,60.86 40.23,60.31 C39.99,59.77 39.70,58.62 39.74,58.06 C39.79,57.50 40.08,57.17 40.51,56.96Z"/><path d="M36.01,61.01 C36.18,60.79 36.70,60.97 37.01,61.15 C37.31,61.32 37.80,61.74 37.83,62.06 C37.86,62.38 37.49,62.98 37.18,63.05 C36.88,63.12 36.19,62.81 36.00,62.47 C35.80,62.13 35.84,61.23 36.01,61.01Z"/><path d="M41.10,73.77 C41.80,74.10 41.55,76.47 41.96,78.16 C42.38,79.85 43.53,82.19 43.61,83.90 C43.69,85.62 42.59,86.82 42.43,88.47 C42.27,90.13 43.29,92.93 42.65,93.86 C42.01,94.78 40.58,94.58 38.59,94.00 C36.60,93.42 32.74,90.93 30.69,90.37 C28.64,89.81 27.04,91.25 26.29,90.62 C25.54,89.99 25.60,87.94 26.18,86.59 C26.77,85.23 28.76,84.06 29.79,82.51 C30.82,80.96 31.04,78.35 32.37,77.30 C33.70,76.24 36.29,76.76 37.75,76.17 C39.21,75.58 40.40,73.44 41.10,73.77Z"/></symbol><symbol id="i-sail" viewBox="0 0 48 48"><g fill="currentColor"><path d="M5 37.5Q24 46 43 37.5L41.5 41Q24 48.5 6.5 41Z"/><path d="M23.5 35 11 6.5Q18.5 11 22.5 19.5 30 10.5 41 7.5 33.5 19 25.5 35Z"/><path d="M24.5 35V39" stroke="currentColor" stroke-width="2"/></g></symbol><symbol id="i-pele" viewBox="0 0 48 48"><g fill="currentColor"><path d="M3 43 17 21Q20 23.5 24 23.5 28 23.5 31 21L45 43Z"/><path d="M24 23.5Q22.5 31 26 35T23 43" fill="none" stroke="var(--med,#fffaf1)" stroke-width="2.2" stroke-linecap="round"/><path d="M24 17C21 13 22 9 24 5 26 9 27 13 24 17Z"/><path d="M17.5 16.5C15.5 14.5 15.8 12 17 10 18.6 12 19 14.5 17.5 16.5ZM30.5 16.5C29 14.5 29.4 12 31 10 32.2 12 32.5 14.5 30.5 16.5Z"/></g></symbol><symbol id="i-nalu" viewBox="0 0 48 48"><g fill="currentColor"><path d="M3 30C9 30 12 27 14 21 17 12 25 7.5 33 9 40 10.5 44 16.5 41 22 38.5 26.5 32.5 26 32.5 21.5 29 23 28.5 28.5 32 31 35.5 33.5 40.5 33 45 31V36.5C39 39 30 39 22 36.5 15 34.5 9 34.5 3 36.5Z"/><path d="M3 41.5C11 39 17 39 24 41.5S37 44 45 41.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></g></symbol><symbol id="i-gift" viewBox="0 0 48 48"><g fill="currentColor"><path d="M24 44C13 44 8.5 36 11.5 28.5 14 22.5 19.5 20.5 21.5 18H26.5C28.5 20.5 34 22.5 36.5 28.5 39.5 36 35 44 24 44Z"/><rect x="20" y="15" width="8" height="3.6" rx="1.2"/><path d="M21 15C17.5 10.5 13.5 8.5 8 9 12.5 10.5 16 12.5 19 15.5ZM27 15C30.5 10.5 34.5 8.5 40 9 35.5 10.5 32 12.5 29 15.5ZM24 15C22.5 11 22.8 7.5 24 4 25.2 7.5 25.5 11 24 15Z"/><path d="M24 22V40M24 28 17.5 33M24 33 30.5 37.5" fill="none" stroke="var(--med,#fffaf1)" stroke-width="1.6" stroke-linecap="round"/></g></symbol><symbol id="i-kapu" viewBox="0 0 48 48"><g fill="currentColor"><path d="M12.5 45 31 14M35.5 45 17 14" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/><circle cx="15.5" cy="11" r="8"/><circle cx="32.5" cy="11" r="8"/><path d="M8.5 9.5Q15.5 13 22.5 9.5M25.5 9.5Q32.5 13 39.5 9.5" fill="none" stroke="var(--med,#fffaf1)" stroke-width="1.3" opacity=".8"/></g></symbol><symbol id="i-wild" viewBox="0 0 48 48"><g fill="currentColor"><path d="M2.0 40A22.0 22.0 0 0 1 46.0 40" fill="none" stroke="#C95B4E" stroke-width="3.4"/><path d="M5.2 40A18.8 18.8 0 0 1 42.8 40" fill="none" stroke="#DE8752" stroke-width="3.4"/><path d="M8.4 40A15.6 15.6 0 0 1 39.6 40" fill="none" stroke="#DDAA4E" stroke-width="3.4"/><path d="M11.600000000000001 40A12.399999999999999 12.399999999999999 0 0 1 36.4 40" fill="none" stroke="#7E9C6B" stroke-width="3.4"/><path d="M14.8 40A9.2 9.2 0 0 1 33.2 40" fill="none" stroke="#6F9FA0" stroke-width="3.4"/><path d="M18.0 40A6.0 6.0 0 0 1 30.0 40" fill="none" stroke="#9178A8" stroke-width="3.4"/><path d="M21.200000000000003 40A2.799999999999997 2.799999999999997 0 0 1 26.799999999999997 40" fill="none" stroke="#D9939B" stroke-width="3.4"/></g></symbol></svg>
+<style>
+.top{display:flex;align-items:center;gap:12px;padding:10px max(16px,calc((100% - 1100px)/2));border-bottom:1px solid var(--line);background:rgba(251,247,239,.7);backdrop-filter:blur(8px);position:sticky;top:0;z-index:4}
+.top h1{font-size:24px;color:var(--teal)}
+.score{flex:1;display:flex;justify-content:center;gap:18px;font-weight:700;font-size:15px}
+.score b{font:400 18px "Alfa Slab One",Georgia,serif;color:var(--teal);margin-left:6px}
+.top .btn{min-height:40px;padding:6px 14px;font-size:14px}
+</style>
+<header class="top"><h1>Huaka‘i</h1><div class="score" id="score"></div><button class="btn ghost" data-act="menu">Menu</button></header>
+<style>
+.card{--w:100px;--c:#999;--d:#444;--k:#fbf7ef;--med:#fffaf1;position:relative;width:var(--w);height:calc(var(--w)*1.5);border-radius:calc(var(--w)*.1);padding:0;flex:none;font-size:calc(var(--w)*.1);background:linear-gradient(170deg,#fffdf8,#f5eddf);box-shadow:inset 0 0 0 1px rgba(80,60,30,.14),0 .15em .3em rgba(60,40,20,.12),0 .6em 1.4em rgba(60,40,20,.14);color:var(--d);overflow:hidden;display:block;border:0;transition:transform .2s,box-shadow .2s,filter .2s}
+.arch{position:absolute;left:9%;right:9%;top:16%;bottom:15%;border-radius:999em 999em .8em .8em;background:var(--c);overflow:hidden;box-shadow:inset 0 0 0 .12em color-mix(in srgb,var(--d) 30%,transparent)}
+.arch::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.18),transparent 45%,rgba(0,0,0,.08));pointer-events:none}
+.pat{position:absolute;inset:0;width:100%;height:100%;color:var(--k);opacity:.42}
+.med{position:absolute;left:50%;top:58%;width:5em;height:5em;margin:-2.5em 0 0 -2.5em;border-radius:50%;background:var(--med);box-shadow:0 .12em .45em rgba(40,25,10,.28),inset 0 0 0 .16em color-mix(in srgb,var(--c) 55%,#fff);display:grid;place-items:center;color:var(--d)}
+.big{font:400 3em/1 "Alfa Slab One",Georgia,serif;letter-spacing:-.02em;margin-top:.04em}
+.gl{width:3.5em;height:3.5em}
+.ix{position:absolute;left:.75em;top:.4em;font:400 1.6em/1.1 "Alfa Slab One",Georgia,serif;color:var(--d);display:flex;align-items:center;height:1.15em}
+.ix .gl{width:1.05em;height:1.05em}
+.isl{position:absolute;left:0;right:0;bottom:.3em;text-align:center;font:800 1.08em/1.2 Nunito,system-ui,sans-serif;color:var(--d);white-space:nowrap}
+.s-hi{--c:#C95B4E;--d:#8A3328}.s-ma{--c:#D9939B;--d:#99495A}.s-oa{--c:#DDAA4E;--d:#82601C}.s-ka{--c:#9178A8;--d:#56406E}
+.s-mo{--c:#7E9C6B;--d:#43603A}.s-la{--c:#DE8752;--d:#924A1E}.s-kh{--c:#9AA3A4;--d:#4F5A5D}.s-ni{--c:#E4D9C6;--d:#6E5E45;--k:#8b7a5e}
+.s-w{--c:#2E5A5F;--d:#2E5A5F;--k:#f3e8d4}
+.s-w .pat{opacity:.22}
+.back{background:linear-gradient(170deg,#356a6f,#27525a);box-shadow:inset 0 0 0 .35em #f6efe2,0 .6em 1.4em rgba(30,40,40,.2)}
+.back .arch{left:14%;right:14%;top:12%;bottom:12%;--c:#2b5a60;--k:#f3e8d4;box-shadow:inset 0 0 0 .1em rgba(246,239,226,.6)}
+.back .pat{opacity:.14}
+.chainart{position:absolute;left:8%;top:8%;width:84%;height:84%;fill:#f3e8d4;filter:drop-shadow(0 .05em .1em rgba(0,0,0,.25))}
+.mono{position:absolute;inset:0;display:grid;place-items:center;font:400 2.4em/1 "Alfa Slab One",Georgia,serif;color:#f6efe2}
+.back .mono span{background:#2b5a60;border-radius:50%;width:2.2em;height:2.2em;display:grid;place-items:center;font-size:.9em;box-shadow:0 0 0 .08em rgba(246,239,226,.7)}
+
+.pips{position:absolute;right:.75em;top:.78em;display:flex;align-items:center;gap:.26em}
+.pips i{width:.48em;height:.48em;border-radius:50%;background:var(--pc);opacity:.35}
+.pips i.hop{opacity:1;box-shadow:0 0 0 .08em #fffaf1,0 0 0 .17em var(--pc)}
+.pips i.me{opacity:1;width:.72em;height:.72em;box-shadow:0 0 0 .1em #fffaf1,0 0 0 .19em var(--d)}
+.card.act .arch{bottom:29%}
+.card.act .med{top:50%}
+.isl small em{font-style:normal;opacity:.8}
+.isl small{display:block;font:700 .8em/1.15 Nunito,system-ui,sans-serif;color:var(--d);opacity:.85;white-space:nowrap;margin-top:.2em}
+.card.act .isl{bottom:.5em;line-height:1.1}
+#app{max-width:1100px;margin:0 auto;padding:10px 16px 40px}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:60}
+.hero{display:grid;gap:28px;align-items:center;padding:28px 0}
+@media(min-width:760px){.hero{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
+.hero h2{font-size:clamp(46px,9vw,72px);color:var(--teal)}
+.hero p{font-size:17px;max-width:34em}
+.fan{position:relative;height:290px}
+.fan .card{--w:122px;position:absolute;left:50%;bottom:18px;margin-left:-61px;transform-origin:50% 130%}
+.choices{display:grid;gap:12px;margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.choice{text-align:left;padding:18px 20px;border-radius:18px;background:rgba(255,255,255,.65);box-shadow:inset 0 0 0 1.5px var(--line),0 8px 24px rgba(60,40,20,.06);display:grid;gap:4px;transition:transform .15s}
+.choice:hover{transform:translateY(-2px)}
+.choice strong{font:400 21px/1.2 "Alfa Slab One",Georgia,serif;color:var(--teal)}
+.note{margin:10px auto;max-width:560px;padding:12px 16px;border-radius:12px;background:#F6E3DE;color:#7d2f25}
+.panel{max-width:580px;margin:24px auto;padding:24px;border-radius:24px;background:rgba(255,253,248,.92);box-shadow:inset 0 0 0 1px var(--line),0 20px 50px rgba(60,40,20,.14);display:grid;gap:16px}
+.panel h2{font-size:28px;color:var(--teal)}
+.seat{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;background:rgba(43,61,64,.05)}
+.seat span:first-child{font-weight:700;color:var(--mut);width:56px}
+.seat b{flex:1}
+.codebox{display:grid;justify-items:center;gap:4px;padding:16px;border-radius:18px;background:#EEF4F2;text-align:center}
+.codebox b{font:400 44px/1 "Alfa Slab One",Georgia,serif;letter-spacing:.12em;color:var(--teal)}
+.tg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.tg button{min-height:40px;padding:6px 14px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);font-weight:800}
+.tg button.on{background:var(--teal);color:var(--paper);box-shadow:none}
+.tgt{font-size:13px;align-self:center}
+@media(max-width:430px){.tgt{display:none}}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{text-align:left;padding:10px 14px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);display:grid;gap:2px;align-content:start;font-size:14px;color:var(--mut)}
+.seg button b{font:400 17px "Alfa Slab One",Georgia,serif;color:var(--ink)}
+.seg button.on{box-shadow:inset 0 0 0 2.5px var(--teal);background:#EEF4F2}
+.seg button.on b{color:var(--teal)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label{display:grid;gap:6px;font-weight:700}
+input{font:inherit;font-size:16px;min-height:46px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+input:focus{outline:none;border-color:var(--teal)}
+</style>
+<style>
+.kapus{display:flex;flex-wrap:wrap;align-items:center;gap:6px;width:100%;justify-content:center;margin:6px 0}
+.klbl{font-size:13px;font-weight:800;color:#8a3328;margin-right:4px}
+.kslot{width:78px;height:52px;position:relative;display:inline-block}
+.kslot .card{--w:52px;position:absolute;left:13px;top:-13px;transform:rotate(90deg)}
+.kslot.inc{opacity:.75}
+.kslot.inc .card{box-shadow:0 0 0 2px var(--coral),0 .6em 1.4em rgba(60,40,20,.14)}
+.opp{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:6px}
+.who{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}
+.chip{font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;background:rgba(43,61,64,.08)}
+.chip.on{background:var(--teal);color:var(--paper)}
+.backs{display:flex;padding-left:22px;min-height:60px}
+.backs .card{--w:40px;margin-left:-22px}
+.center{display:flex;justify-content:center;align-items:center;gap:clamp(22px,7vw,64px);margin:14px 0 4px}
+.pile{display:grid;justify-items:center;gap:8px;font-size:14px}
+.deckstack{position:relative;display:block}
+.deckstack .card{--w:clamp(84px,22vw,112px)}
+.deckstack .card+.card{position:absolute;left:0;top:0}
+.deckstack .card:nth-child(1){transform:translate(4px,4px)}.deckstack .card:nth-child(2){transform:translate(2px,2px)}
+#deck:not(:disabled):hover .card:last-child{transform:translateY(-4px)}
+#deck:disabled{cursor:default}
+#deck.live .card:last-child{box-shadow:inset 0 0 0 .35em #f6efe2,0 0 0 3px #E8B9A8,0 .6em 1.4em rgba(30,40,40,.25)}
+.discard{position:relative;width:clamp(84px,22vw,112px);height:calc(clamp(84px,22vw,112px)*1.5)}
+.discard .card{--w:clamp(84px,22vw,112px);position:absolute;left:0;top:0}
+.colorchip{display:flex;align-items:center;gap:8px;font-weight:800}
+.colorchip i{width:16px;height:16px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 0 0 3px var(--line)}
+.chain{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:12px auto 0;max-width:820px}
+@media(max-width:600px){.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.isle{padding:4px 6px;gap:4px;font-size:13px;justify-content:center}.isle i{width:10px;height:10px;flex:none}}
+.isle{display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;padding:4px 11px 4px 6px;border-radius:999px;font-size:13px;font-weight:800;background:rgba(255,255,255,.5);box-shadow:inset 0 0 0 1.5px var(--line);color:var(--mut)}
+.isle i{width:14px;height:14px;border-radius:50%;background:var(--c)}
+.isle.cur{background:var(--c);color:#fff;box-shadow:none}
+.isle.cur.s-ni{color:var(--d)}
+.isle.cur i{display:none}.isle.cur{padding-left:11px}
+.isle.hop{color:var(--d);box-shadow:inset 0 0 0 2px var(--c);background:#fff}
+.isle.kapu{text-decoration:line-through;opacity:.55}
+.chainlbl{text-align:center;font-size:13px;margin:6px 0 0}
+.status{text-align:center;font:400 clamp(20px,4.6vw,26px)/1.2 "Alfa Slab One",Georgia,serif;margin:12px 0 0;color:var(--teal)}
+.log{text-align:center;font-size:15px;min-height:1.5em;margin:4px 0 0}
+.banner{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:8px}
+.banner span{font-size:14px;font-weight:800;padding:5px 12px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line)}
+.banner .hot{background:#F6E3DE;color:#8a3328;box-shadow:none}
+.acts{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px 0 0}
+.btn.call{background:var(--coral)}
+.btn.catch{background:#fff;color:var(--coral);box-shadow:inset 0 0 0 2px var(--coral)}
+.hint{text-align:center;font-size:14px;margin:8px 0 0}
+.hand{isolation:isolate;position:relative;z-index:0;display:flex;overflow-x:auto;overflow-y:hidden;padding:34px 18px 16px;justify-content:safe center;scrollbar-width:thin;margin:0 -16px}
+.hand .card{--w:clamp(74px,21vw,112px);margin-left:calc(var(--w)*-.42);transform:translateY(calc(var(--dy,0px) + var(--lift,0px))) rotate(var(--rot,0deg));transform-origin:50% 120%}
+.hand .card:first-child{margin-left:0}
+.hand .card.ok{--lift:-14px}
+.hand .card.sel{--lift:-28px;box-shadow:inset 0 0 0 1px rgba(80,60,30,.13),0 0 0 3px var(--teal),0 .8em 1.6em rgba(60,40,20,.25)}
+.hand .card.no{filter:saturate(.4) brightness(.92);cursor:default}
+.handlbl{text-align:center;font-size:14px;margin:0}
+.ov{position:fixed;inset:0;isolation:isolate;background:rgba(43,61,64,.35);backdrop-filter:blur(3px);display:grid;place-items:center;padding:16px;z-index:20;overflow:auto}
+.ov .panel{margin:0;width:100%}
+.swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sw{display:grid;justify-items:center;gap:6px;font-size:13px;font-weight:800;color:var(--d)}
+.swa{position:relative;width:100%;aspect-ratio:3/4;border-radius:999em 999em .6em .6em;background:var(--c);overflow:hidden;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--d) 30%,transparent)}
+.swa .pat{opacity:.42}
+.giftrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.giftrow .card{--w:68px}
+.giftrow .card.sel{box-shadow:0 0 0 3px var(--teal);transform:translateY(-4px)}
+.rules{margin:0;padding-left:1.2em;display:grid;gap:8px;font-weight:600}
+.rules b{color:var(--teal)}
+.big-score{display:flex;justify-content:center;gap:34px;text-align:center}
+.big-score b{display:block;font:400 44px/1 "Alfa Slab One",Georgia,serif;color:var(--teal)}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.legend div{display:flex;gap:10px;align-items:center;font-size:14px}
+.legend .gl{width:34px;height:34px;flex:none;color:var(--teal)}
+</style>
+<div id="app"><p class="mut">Setting the table…</p></div>
+<div id="fx"></div>
+<script src="peerjs.min.js"></script>
+<script>
+{
+const app=document.getElementById('app'),fx=document.getElementById('fx');
+const SU={hi:['Hawai‘i','#C95B4E'],ma:['Maui','#D9939B'],oa:['O‘ahu','#DDAA4E'],ka:['Kaua‘i','#9178A8'],mo:['Moloka‘i','#7E9C6B'],la:['Lāna‘i','#DE8752'],kh:['Kaho‘olawe','#9AA3A4'],ni:['Ni‘ihau','#E4D9C6']};
+const CH=['ni','ka','oa','mo','la','ma','kh','hi'],VER=7,LKEY='huakai-local-4';
+const ACT={sail:['Wa‘a','carries cargo: play it together with any one other card from your hand, even one that doesn’t match'],pele:['Pele','your partner takes 3. They can answer with a Pele instead, which adds 1 and passes it back'],nalu:['Nalu','you and your partner swap hands. Your partner can answer with a Nalu to turn the wave back'],gift:['Ho‘okupu','offer your partner a card of your choice. They can answer with a Ho‘okupu to send it back'],kapu:['Kapu','lay it sideways in front of your partner: they can’t play this island until an Ānuenue is played. They can answer with a Kapu, adding it to the stack and pushing it back to you. The pile underneath stays as it was'],wild:['Ānuenue','goes on anything, and you call the island. If it lifts a kapu, every sideways Kapu goes under the discard pile and the Ānuenue is laid sideways on top, so everyone can see the kapu was cancelled']};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const num=c=>/^\d$/.test(c.v);
+let mode=null,S=null,peer=null,conn=null,role=null,code=null,link='off',retry=null,names={},cover=false,sel=[],pend=null,loading=false,note='',menu=false,confirmReset=false,unsub=null;
+let helpers=true;try{helpers=localStorage.getItem('huakai-helpers')!=='off'}catch(e){}
+let prev={rects:new Map(),hand:[],viewer:null,top:null,deck:null,opp:null};
+
+const G=(k,cls='gl')=>`<svg class="${cls}" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-${k}"/></svg>`;
+const pat=c=>`<svg class="pat" aria-hidden="true"><rect width="100%" height="100%" fill="url(#k-${c==='w'?'kh':c})"/></svg>`;
+const label=c=>c.c==='w'?'Ānuenue':num(c)?`${SU[c.c][0]} ${c.v}`:`${SU[c.c][0]} ${ACT[c.v][0]}`;
+const RULE={sail:['Play with any 1 card','Cannot be answered'],pele:['Partner takes 3','Answer: Pele, +1'],nalu:['Swap hands','Answer: Nalu'],gift:['Give a card','Answer: Ho‘okupu'],kapu:['Closed till Ānuenue','Answer: Kapu'],wild:['Any island · lifts kapu','']};
+const pipsH=c=>{const h=nb(c);return `<span class="pips" aria-hidden="true">${CH.map(x=>`<i class="${x===c?'me':h.includes(x)?'hop':''}" style="--pc:${SU[x][1]}"></i>`).join('')}</span>`};
+function cardH(c,cls='',attrs='',tag='button',st=''){
+  const n=num(c),face=n?`<span class="big">${c.v}</span>`:G(c.v),ix=n?c.v:G(c.v);
+  const name=c.c==='w'?'Ānuenue':SU[c.c][0];
+  return `<${tag} class="card s-${c.c} ${n?'':'act'} ${cls}" ${attrs} style="${st}" aria-label="${esc(label(c))}"><span class="arch">${pat(c.c)}</span><span class="med">${face}</span><span class="ix">${ix}</span>${c.c!=='w'?pipsH(c.c):''}<span class="isl">${name}${n?'':`<small>${RULE[c.v][0]}${RULE[c.v][1]?`<br><em>${RULE[c.v][1]}</em>`:''}</small>`}</span></${tag}>`}
+const backH=(st='')=>`<span class="card back" style="${st}"><span class="arch">${pat('hi')}<svg class="chainart" viewBox="0 0 60 100" aria-hidden="true"><use href="#i-chain"/></svg></span></span>`;
+
+/* ---------- engine ---------- */
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function newDeck(){const d=[];let id=0;const add=(c,v)=>d.push({id:id++,c,v});
+  for(const c of CH){for(let k=0;k<2;k++){for(let n=1;n<=9;n++)add(c,String(n));add(c,'sail')}for(const v of['pele','nalu','gift','kapu'])add(c,v)}
+  for(let k=0;k<6;k++)add('w','wild');return shuffle(d)}
+const topCard=s=>s.discard[s.discard.length-1];
+const same=(a,b)=>a.c===b.c&&a.v===b.v;
+const nb=c=>{const i=CH.indexOf(c);return [CH[i-1],CH[i+1]].filter(Boolean)};
+const pts=c=>c.c==='w'?50:num(c)?+c.v:20;
+const kapuOn=(s,p,c)=>c.c!=='w'&&s.kp&&s.kp[p].some(k=>k.c===c.c);
+const kIsl=cards=>[...new Set(cards.map(c=>c.c))];
+const isl=cs=>{const n=cs.map(c=>SU[c][0]);return n.length<3?n.join(' and '):n.slice(0,-1).join(', ')+' and '+n[n.length-1]};
+function canPlay(s,p,c){
+  if(s.phase!=='play'||s.turn!==p||kapuOn(s,p,c))return false;
+  if(s.pending)return c.v===s.pending.v;
+  if(s.drawnId!=null&&c.id!==s.drawnId)return false;
+  if(c.c==='w'||c.c===s.color||nb(s.color).includes(c.c))return true;
+  const t=topCard(s);return t.c!=='w'&&c.v===t.v}
+function setOf(s,p,ids){ // returns ordered cards or null
+  const h=s.hands[p],cs=ids.map(id=>h.find(c=>c.id===id));if(!cs.length||cs.some(x=>!x))return null;
+  if(cs.length===1)return canPlay(s,p,cs[0])?cs:null;
+  if(cs.every(x=>same(x,cs[0])))return canPlay(s,p,cs[0])?cs:null;
+  if(cs.length>=3&&cs.every(x=>num(x)&&x.c===cs[0].c)){const o=[...cs].sort((a,b)=>a.v-b.v);
+    if(o.every((x,i)=>i===0||+x.v===+o[i-1].v+1)){if(canPlay(s,p,o[0]))return o;if(canPlay(s,p,o[o.length-1]))return o.reverse()}}
+  return null}
+function drawOne(s){if(!s.deck.length){if(s.discard.length<2)return null;const t=s.discard.pop();s.deck=shuffle(s.discard);s.discard=[t]}return s.deck.pop()}
+function give(s,p,n){for(let i=0;i<n;i++){const c=drawOne(s);if(c)s.hands[p].push(c)}}
+function nm(s,p){return s.names?.[p]||`Player ${p+1}`}
+function log(s,t){s.log=[t,...(s.log||[])].slice(0,4)}
+function deal(s){s.ver=VER;s.deck=newDeck();s.discard=[];s.hands=[[],[]];give(s,0,7);give(s,1,7);let c;for(;;){c=s.deck.pop();if(num(c))break;s.deck.unshift(c)}s.discard=[c];s.kp=[[],[]];s.color=c.c;s.starter=s.starter==null?0:1-s.starter;s.turn=s.starter;s.phase='play';s.drawnId=null;s.pending=null;s.kapu=null;s.winner=null;s.champ=null;s.pts=0;s.round=(s.round||0)+1;s.log=[];log(s,`Round ${s.round}: ${nm(s,s.turn)} goes first.`)}
+const giftCount=(s,p,ids,cargo)=>{const cs=setOf(s,p,ids);if(!cs)return 0;const cg=cargo!=null?s.hands[p].find(x=>x.id===cargo):null;const ec=cg||cs[0];if(ec.v!=='gift'||(s.pending&&s.pending.v==='gift'))return 0;return Math.max(0,Math.min(cg?1:cs.length,s.hands[p].length-cs.length-(cg?1:0)-1))};
+
+function act(p,kind,arg,extra={}){
+  const s=structuredClone(S),o=1-p;
+  if(kind==='play'){
+    const cs=setOf(s,p,arg);if(!cs)return null;const c=cs[0],n=cs.length,h=s.hands[p];
+    let cargo=null;
+    if(c.v==='sail'&&extra.cargo!=null){cargo=h.find(x=>x.id===extra.cargo&&!arg.includes(x.id));if(!cargo||cargo.v==='sail')return null}
+    const ec=cargo||c,en=cargo?1:n;
+    if(ec.c==='w'&&!SU[extra.color])return null;
+    const exact=!cargo&&!s.pending&&same(c,topCard(s));
+    const kst=[];let lastD=null;s.lifted=null;
+    for(const x of [...cs,...(cargo?[cargo]:[])]){h.splice(h.indexOf(x),1);if(x.v==='kapu')kst.push(x);else{s.discard.push(x);lastD=x}}
+    if(ec.c==='w')s.color=extra.color;else if(lastD)s.color=lastD.c;s.drawnId=null;
+    const kind2=n>1&&num(c)&&!same(cs[0],cs[1])?'lei':n>1?'twins':'one';
+    let t=`${nm(s,p)} played ${kind2==='lei'?`a lei: ${SU[c.c][0]} ${cs.map(x=>x.v).join('-')}`:(n>1?n+' × ':'')+label(c)}`;
+    if(cargo)t+=`, carrying ${label(cargo)}`;
+    if(ec.c==='w'){t+=`, calling ${SU[extra.color][0]}`;if(s.kp[0].length||s.kp[1].length){t+='. Every kapu is lifted';s.discard.unshift(...s.kp[0],...s.kp[1]);s.kp=[[],[]];s.lifted=lastD?.id??null}}
+    const ans=s.pending&&s.pending.v===ec.v;
+    if(ec.v==='pele'){s.pending={v:'pele',n:ans?s.pending.n+en:2+en};t+=ans?`. Pele grows to ${s.pending.n}`:`. ${nm(s,o)} must answer with Pele or take ${s.pending.n}`}
+    if(ec.v==='nalu'){s.pending={v:'nalu',n:(ans?s.pending.n:0)+en};t+=ans?(s.pending.n%2?'. The wave rolls back in':'. The wave is turned back'):`. A wave is coming: ${nm(s,o)} can answer with Nalu`}
+    if(ec.v==='gift'){if(ans)t+=`, sending the gift back to ${nm(s,o)}`;else if(h.length){const k=Math.min(en,h.length-1),g=(extra.gifts||[]).slice(0,k).map(id=>h.find(x=>x.id===id));
+      if(g.length!==k||g.some(x=>!x))return null;for(const x of g)h.splice(h.indexOf(x),1);if(k){s.pending={v:'gift',cards:g};t+=`, offering ${nm(s,o)} ${k} card${k>1?'s':''}`}}}
+    if(ec.v==='kapu'){if(ans){s.pending={v:'kapu',cards:[...s.pending.cards,...kst]};t+=`, sending a kapu on ${isl(kIsl(s.pending.cards))} back to ${nm(s,o)}`}else{s.pending={v:'kapu',cards:kst};t+=`. ${nm(s,o)} can answer with Kapu or accept the kapu on ${isl(kIsl(kst))}`}}
+    if(!h.length){if(s.pending){const pd=s.pending;if(pd.v==='pele')give(s,o,pd.n);if(pd.v==='gift')s.hands[o].push(...pd.cards);if(pd.v==='kapu')s.discard.unshift(...pd.cards);s.pending=null}s.phase='over';s.winner=p;s.left=s.hands[o].reduce((a,c)=>a+pts(c),0);s.pts=s.scoring==='hands'?1:s.left;s.scores[p]+=s.pts;if(s.target&&!(s.scoring==='hands'&&s.target===1)&&s.scores[p]>=s.target)s.champ=p;log(s,t+'.');log(s,`${nm(s,p)} wins round ${s.round}`+(s.scoring==='hands'?'.':` (+${s.pts}).`));return s}
+    if(s.pending)s.turn=o;
+    else if(exact){s.turn=p;t+=`. Exact match, so ${nm(s,p)} goes again`}
+    else s.turn=o;
+    log(s,t+'.');return s}
+  if(kind==='take'){if(!s.pending||s.turn!==p)return null;const pd=s.pending;s.pending=null;
+    if(pd.v==='pele'){give(s,p,pd.n);s.turn=o;log(s,`${nm(s,p)} took ${pd.n} cards from Pele.`)}
+    else if(pd.v==='nalu'){if(pd.n%2){s.hands=[s.hands[1],s.hands[0]];log(s,`The wave swapped hands. ${nm(s,p)} plays on.`)}else log(s,'The wave came to nothing. No swap.')}
+    else if(pd.v==='gift'){s.hands[p].push(...pd.cards);log(s,`${nm(s,p)} accepted the gift of ${pd.cards.length} card${pd.cards.length>1?'s':''}.`)}
+    else if(pd.v==='kapu'){s.kp[p].push(...pd.cards);log(s,`${nm(s,p)} accepted the kapu: no ${isl(kIsl(s.kp[p]))} until an Ānuenue.`)}
+    return s}
+  if(kind==='draw'){
+    if(s.turn!==p||s.phase!=='play'||s.drawnId!=null||s.pending)return null;
+    const c=drawOne(s);if(!c){s.turn=o;log(s,`No cards left to draw. ${nm(s,p)} passes.`);return s}
+    s.hands[p].push(c);
+    if(canPlay(s,p,c)){s.drawnId=c.id;log(s,`${nm(s,p)} drew a card that fits.`)}else{s.turn=o;log(s,`${nm(s,p)} drew a card and passed.`)}return s}
+  if(kind==='pass'){if(s.turn!==p||s.drawnId==null)return null;s.drawnId=null;s.turn=o;log(s,`${nm(s,p)} kept the card and passed.`);return s}
+  if(kind==='newround'){if(s.phase!=='over'||s.champ!=null)return null;deal(s);return s}
+  if(kind==='newmatch'){if(s.phase!=='over')return null;s.scores=[0,0];s.round=0;s.starter=null;deal(s);return s}
+  return null}
+const inLobby=()=>!S||S.phase==='lobby'||S.ver!==VER;
+function viewer(){if(!S)return -1;if(mode==='online')return role==='guest'?1:0;if(mode==='cpu')return 0;return S.phase==='over'?S.winner:S.turn}
+function commit(s){
+  if(!s)return;const prevTurn=S?.turn;s.v=(S?.v||0)+1;S=s;sel=[];pend=null;
+  if(mode==='local'&&s.phase==='play'&&s.turn!==prevTurn)cover=true;if(loc())saveLocal();
+  if(mode==='online'){saveOnline();sendState()}
+  render()}
+function setOnline(s){s.v=(S?.v||0)+1;S=s;saveOnline();sendState();render()}
+const loc=()=>mode==='local'||mode==='cpu',lkey=()=>mode==='cpu'?'huakai-cpu-4':LKEY;
+function saveLocal(){try{localStorage.setItem(lkey(),JSON.stringify({S,cover}))}catch(e){}}
+function loadLocal(){try{const d=JSON.parse(localStorage.getItem(lkey())||'null');if(d?.S?.names){S=d.S;cover=!!d.cover;return true}}catch(e){}return false}
+
+/* ---------- online ---------- */
+const OKEY='huakai-online-1';
+let myName='';try{myName=localStorage.getItem('huakai-name')||''}catch(e){}
+function saveOnline(){try{localStorage.setItem(OKEY,JSON.stringify({S,role,code}))}catch(e){}}
+function sendState(){try{if(conn&&conn.open)conn.send({t:'state',S})}catch(e){}}
+const genCode=()=>Array.from({length:5},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random()*24)]).join('');
+const pid=c=>'huakai-table-'+c.toLowerCase();
+function closePeer(){clearTimeout(retry);retry=null;try{conn&&conn.close()}catch(e){}try{peer&&peer.destroy()}catch(e){}peer=null;conn=null;link='off'}
+function goOnline(){mode='online';note='';S=null;role=null;code=null;
+  try{const d=JSON.parse(localStorage.getItem(OKEY)||'null');if(d&&d.role&&d.code){S=d.S;role=d.role;code=d.code}}catch(e){}
+  if(role)connect();render()}
+function onData(m){
+  if(!m||typeof m!=='object')return;
+  if(m.t==='hello'&&role==='host'&&S){const n=String(m.name||'').slice(0,16)||'Player 2';if(S.names[1]!==n){const s=structuredClone(S);s.names[1]=n;setOnline(s)}else sendState()}
+  if(m.t==='state'&&m.S&&(!S||(m.S.v||0)>=(S.v||0))){S=m.S;sel=[];pend=null;saveOnline();render()}
+  if(m.t==='bye'&&role==='guest'){note='Your partner closed the table.';closePeer();try{localStorage.removeItem(OKEY)}catch(e){}role=null;S=null;render()}}
+function attach(c){
+  if(conn&&conn!==c&&conn.open){try{conn.close()}catch(e){}}
+  conn=c;
+  c.on('open',()=>{link='on';note='';c.send({t:'hello',name:myName});if(role==='host')sendState();render()});
+  c.on('data',onData);
+  c.on('close',()=>{if(conn!==c)return;conn=null;link=role==='host'?'waiting':'connecting';render();if(role==='guest')later(dial,3000)});
+  c.on('error',()=>{})}
+function later(f,ms){clearTimeout(retry);retry=setTimeout(f,ms)}
+function dial(){if(!peer||peer.destroyed||role!=='guest')return;if(peer.disconnected){try{peer.reconnect()}catch(e){}}link='connecting';render();try{attach(peer.connect(pid(code),{reliable:true}))}catch(e){}later(()=>{if(link!=='on')dial()},6000)}
+function connect(){
+  if(typeof Peer==='undefined'){note='Playing on two phones needs an internet connection.';render();return}
+  closePeer();link=role==='host'?'opening':'connecting';
+  const PO=window.HUAKAI_PEER;peer=role==='host'?new Peer(pid(code),PO):(PO?new Peer(PO):new Peer());
+  peer.on('open',()=>{if(role==='host'){link=conn&&conn.open?'on':'waiting';render()}else dial()});
+  peer.on('connection',c=>{if(role==='host')attach(c)});
+  peer.on('disconnected',()=>{if(peer&&!peer.destroyed)later(()=>{try{peer.reconnect()}catch(e){}},2000)});
+  peer.on('error',e=>{
+    if(e.type==='unavailable-id'){link='opening';render();later(connect,4000);return}
+    if(e.type==='peer-unavailable'){link='connecting';render();later(dial,4000);return}
+    if(e.type==='network'||e.type==='server-error'||e.type==='socket-error'||e.type==='socket-closed'){note='Can’t reach the connection service. Check your internet; it will keep trying.';render();later(connect,5000);return}
+  });render()}
+function hostTable(){myName=(document.getElementById('pname')?.value||'').trim().slice(0,16)||'Player 1';try{localStorage.setItem('huakai-name',myName)}catch(e){}
+  role='host';code=genCode();S={v:1,names:[myName,''],phase:'lobby',scores:[0,0],round:0,log:[],scoring:'points',target:200};saveOnline();connect()}
+function joinTable(){myName=(document.getElementById('pname')?.value||'').trim().slice(0,16)||'Player 2';try{localStorage.setItem('huakai-name',myName)}catch(e){}
+  const c=(document.getElementById('pcode')?.value||'').toUpperCase().replace(/[^A-Z]/g,'');if(c.length!==5){note='Enter the 5-letter table code from your partner’s phone.';render();return}
+  role='guest';code=c;S=null;saveOnline();connect()}
+function leaveTable(){try{if(conn&&conn.open&&role==='host')conn.send({t:'bye'})}catch(e){}closePeer();try{localStorage.removeItem(OKEY)}catch(e){}role=null;code=null;S=null;note='';render()}
+/* ---------- selection helpers ---------- */
+function leiPossible(h,c){if(!num(c))return false;const vs=new Set(h.filter(x=>x.c===c.c&&num(x)).map(x=>+x.v));let lo=+c.v,hi=+c.v;while(vs.has(lo-1))lo--;while(vs.has(hi+1))hi++;return hi-lo>=2}
+function hasCombo(h,c){return h.some(x=>x.id!==c.id&&same(x,c))||leiPossible(h,c)}
+function joinable(h,c){if(!sel.length||sel.includes(c.id))return false;const cs=sel.map(id=>h.find(x=>x.id===id));const b=cs[0];
+  if(cs.every(x=>same(x,b))&&same(c,b))return true;
+  return num(c)&&cs.every(x=>num(x)&&x.c===c.c)&&!cs.some(x=>x.v===c.v)}
+
+const PEND={
+  pele:{ask:s=>`Answer with Pele, or take ${s.pending.n}`,btn:s=>`Take ${s.pending.n} cards`,ban:s=>`Pele: ${s.pending.n} cards waiting for ${esc(nm(s,s.turn))}`},
+  nalu:{ask:s=>s.pending.n%2?'Answer with Nalu, or swap hands':'Answer with Nalu, or let it pass',btn:s=>s.pending.n%2?'Accept the swap':'Let it pass',ban:s=>s.pending.n%2?`Nalu: a wave will swap hands unless ${esc(nm(s,s.turn))} turns it back`:'Nalu: the wave was turned back'},
+  gift:{ask:s=>'Send the gift back with Ho‘okupu, or accept it',btn:s=>`Accept ${s.pending.cards.length} card${s.pending.cards.length>1?'s':''}`,ban:s=>`Ho‘okupu: ${s.pending.cards.length} card${s.pending.cards.length>1?'s':''} offered to ${esc(nm(s,s.turn))}`},
+  kapu:{ask:s=>`Send the kapu back with Kapu, or accept it`,btn:s=>'Accept the kapu',ban:s=>`Kapu on ${isl(kIsl(s.pending.cards))} heading to ${esc(nm(s,s.turn))}`}};
+function kapuRowH(s,x){const acc=s.kp?.[x]||[],inc=s.pending&&s.pending.v==='kapu'&&s.turn===x&&s.phase==='play'?s.pending.cards:[];if(!acc.length&&!inc.length)return '';
+  const row=(cs,cls)=>cs.map(c=>`<span class="kslot ${cls}">${cardH(c,'','','span')}</span>`).join('');
+  return `<div class="kapus"><span class="klbl">${inc.length?'Kapu arriving':'Under kapu'}</span>${row(acc,'')}${row(inc,'inc')}</div>`}
+/* ---------- views ---------- */
+function scoreH(){const el=document.getElementById('score');if(!S||!mode||(S.phase==='lobby'&&!S.round)){el.innerHTML='';return}
+  el.innerHTML=[0,1].map(p=>`<span>${esc(nm(S,p))}<b>${S.scores?.[p]||0}</b></span>`).join('')+(S.target&&!(S.scoring==='hands'&&S.target===1)?`<span class="mut tgt">to ${S.target}${S.scoring==='hands'?' hands':''}</span>`:'')}
+
+function homeH(){
+  const demo=[{c:'ka',v:'4'},{c:'mo',v:'pele'},{c:'w',v:'wild'},{c:'oa',v:'sail'},{c:'hi',v:'7'}];
+  return `<section class="hero"><div><h2>Huaka‘i</h2><p>A card game for two, dealt from the eight islands. Hop to a neighboring island, string a lei, set a kapu, call on Pele, and be the first to empty your hand.</p>
+  <div class="choices"><button class="choice" data-act="online"><strong>Two phones</strong><span class="mut">You each play on your own phone, joined by a table code.</span></button>
+  <button class="choice" data-act="local"><strong>One phone</strong><span class="mut">Pass it back and forth. Your hand stays covered between turns.</span></button>
+  <button class="choice" data-act="cpu"><strong>Against the computer</strong><span class="mut">Play solo against a computer opponent.</span></button></div>
+  ${note?`<p class="note">${esc(note)}</p>`:''}</div>
+  <div class="fan" aria-hidden="true">${demo.map((c,i)=>cardH(c,'','','span',`transform:translateX(${(i-2)*46}px) rotate(${(i-2)*11}deg)`)).join('')}</div></section>`}
+
+let setupScoring='points',setupTarget=200;
+const TG={points:[100,200,300],hands:[1,3,5,7]},TD={points:200,hands:5};
+const targetH=(m,cur)=>`<div class="tg" role="radiogroup" aria-label="Play to"><span class="mut">Play to</span>${TG[m==='hands'?'hands':'points'].map(v=>`<button role="radio" aria-checked="${v===cur}" class="${v===cur?'on':''}" data-act="target" data-t="${v}">${v}${m==='hands'?(v===1?' hand':' hands'):''}</button>`).join('')}</div>${m==='hands'&&cur===1?'<span class="mut" style="font-size:14px">No match winner. The game just keeps a running count of hands each of you has won.</span>':''}`;
+const scoringH=cur=>`<div class="seg" role="radiogroup" aria-label="Scoring"><button role="radio" aria-checked="${cur!=='hands'}" class="${cur!=='hands'?'on':''}" data-act="scoring" data-m="points"><b>Points</b><span>Win a round, score the cards left in your partner’s hand</span></button><button role="radio" aria-checked="${cur==='hands'}" class="${cur==='hands'?'on':''}" data-act="scoring" data-m="hands"><b>Hands</b><span>Each round you win counts as 1</span></button></div>`;
+function localSetupH(){const n=S?.names||['',''],cpu=mode==='cpu';return `<div class="panel"><h2>${cpu?'Against the computer':'One phone'}</h2><p class="mut">${cpu?'You play the computer. It takes a moment on each move so you can see what it plays.':'Enter your names. You’ll pass the phone after each turn, and your hand stays covered until the right person taps to see it.'}</p>
+  <label>${cpu?'Your name':'First player'}<input id="p1" maxlength="16" value="${esc(n[0])}" placeholder="${cpu?'Player':'Player 1'}"></label>
+  ${cpu?'':`<label>Second player<input id="p2" maxlength="16" value="${esc(n[1])}" placeholder="Player 2"></label>`}
+  <div style="display:grid;gap:8px"><b>Scoring</b>${scoringH(setupScoring)}${targetH(setupScoring,setupTarget)}</div>
+  <div class="row"><button class="btn" data-act="startlocal">Deal the cards</button><button class="btn ghost" data-act="home">Back</button></div></div>`}
+
+function lobbyH(){
+  if(!role)return `<div class="panel"><h2>Two phones</h2><p class="mut">Each of you plays on your own phone. One of you starts a table and the other joins it with its code. Both phones need to be online.</p>
+    <label>Your name<input id="pname" maxlength="16" value="${esc(myName)}" placeholder="Your name"></label>
+    <div class="row"><button class="btn" data-act="host">Start a table</button></div>
+    <label>Or join your partner’s table<input id="pcode" maxlength="5" autocapitalize="characters" autocomplete="off" placeholder="5-letter code" style="text-transform:uppercase;letter-spacing:.15em"></label>
+    ${note?`<p class="note">${esc(note)}</p>`:''}
+    <div class="row"><button class="btn" data-act="join">Join the table</button><button class="btn ghost" data-act="home">Back</button></div></div>`;
+  if(role==='guest'&&!S)return `<div class="panel"><h2>Joining table ${esc(code)}</h2><p class="mut">${link==='on'?'Connected. Waiting for the table…':'Connecting to your partner’s phone. Keep the game open on both phones.'}</p>${note?`<p class="note">${esc(note)}</p>`:''}<div class="row"><button class="btn ghost" data-act="leavetable">Cancel</button></div></div>`;
+  const on=link==='on',both=on&&S.names[1];
+  return `<div class="panel"><h2>The table</h2>
+  ${role==='host'?`<div class="codebox"><span class="mut">Table code</span><b>${esc(code)}</b><span class="mut">${on?'Your partner is here.':'Your partner taps Two phones, then enters this code under “join”.'}</span></div>`:''}
+  <div style="display:grid;gap:10px"><div class="seat"><span>Seat 1</span><b>${esc(S.names[0]||'Player 1')}${role==='host'?' (you)':''}</b></div><div class="seat"><span>Seat 2</span><b>${S.names[1]?esc(S.names[1])+(role==='guest'?' (you)':''):'<span class="mut">Waiting…</span>'}</b></div></div>
+  <p class="mut">${S.phase==='play'?'The game has new cards and rules, so this table needs a fresh deal. Scores carry over.':both?'You’re both here. Either of you can deal.':link==='opening'?'Opening the table…':on?'Connected.':'Waiting for your partner to connect…'}</p>
+  <div style="display:grid;gap:8px"><b>Scoring</b>${scoringH(S.scoring)}${targetH(S.scoring,S.target||TD[S.scoring||'points'])}</div>
+  ${note?`<p class="note">${esc(note)}</p>`:''}
+  <div class="row">${both?`<button class="btn" data-act="deal">Deal the cards</button>`:''}<button class="btn ghost" data-act="leavetable">Leave the table</button><button class="btn ghost" data-act="home">Back</button></div></div>`}
+
+function coverH(){const s=S;return `<div class="panel" style="text-align:center;justify-items:center"><div style="position:relative;height:120px;width:140px">${backH('--w:72px;position:absolute;left:14px;top:4px;transform:rotate(-9deg)')}${backH('--w:72px;position:absolute;left:52px;top:0;transform:rotate(7deg)')}</div>
+  <h2>Pass to ${esc(nm(s,s.turn))}</h2><p class="mut">${esc(s.log?.[0]||'')}</p><button class="btn" data-act="uncover">I’m ${esc(nm(s,s.turn))}, show my hand</button></div>`}
+
+const rnd=id=>(((id*2654435761)>>>0)%1000)/1000;
+function chainH(s,p){const hop=nb(s.color);return `<div class="chain" aria-label="Island chain">${CH.map(c=>`<span class="isle s-${c} ${c===s.color?'cur':hop.includes(c)?'hop':''} ${s.kp&&s.kp[p].some(k=>k.c===c)?'kapu':''}"><i></i>${SU[c][0]}</span>`).join('')}</div>
+  <p class="chainlbl mut">Play the same island, a highlighted neighbor, or the same number or symbol.</p>`}
+function tableH(){
+  const s=S,online=mode==='online';let p=viewer();const spect=online&&p<0;if(spect)p=0;const o=1-p;
+  if(!online&&cover&&s.phase==='play')return coverH();
+  const mine=!spect&&s.phase==='play'&&s.turn===p;
+  let status;
+  if(s.phase==='over')status=`${esc(nm(s,s.winner))} wins the round`;
+  else if(mode==='online'&&link!=='on')status='Waiting for your partner to reconnect…';
+  else if(!mine)status=mode==='cpu'?'The computer is thinking…':`${esc(nm(s,s.turn))}’s turn`;
+  else if(s.pending)status=PEND[s.pending.v].ask(s);
+  else if(s.drawnId!=null)status='Play the card you drew, or keep it';
+  else status='Your turn';
+  const vo=v=>/^\d$/.test(v)?+v:{sail:10,pele:11,nalu:12,gift:13,kapu:14,wild:15}[v],ord=[...CH,'w'];
+  const H=s.hands[p],hand=[...H].sort((a,b)=>ord.indexOf(a.c)-ord.indexOf(b.c)||vo(a.v)-vo(b.v));
+  const oppN=s.hands[o].length,canDraw=mine&&s.drawnId==null;
+  const pile=s.discard.slice(-3),N=hand.length,mid=(N-1)/2,step=Math.min(2,14/Math.max(N,1));
+  const set=sel.length?setOf(s,p,sel):null;
+  const setLbl=!set?'':set.length===1?'Play this card':(num(set[0])&&!same(set[0],set[1]))?`Play lei of ${set.length}`:`Play all ${set.length}`;
+  const banners=[];
+  if(helpers&&s.pending)banners.push(`<span class="hot">${PEND[s.pending.v].ban(s)}</span>`);
+  if(helpers)for(const x of [0,1])if(s.kp[x].length)banners.push(`<span class="hot">Kapu: ${esc(nm(s,x))} can’t play ${isl(kIsl(s.kp[x]))} until an Ānuenue is played</span>`);
+  let hint='';
+  if(!helpers)hint='';
+  else if(mine&&sel.length)hint=set?'Tap more matching cards to add them, or play.':'Add cards: twins of the exact same card, or 3+ numbers in a row from one island.';
+  else if(mine&&!s.pending&&s.drawnId==null)hint='Play a raised card, or tap the deck to draw instead. Twins and lei runs light up when you tap one.';
+  return `<section class="opp" id="opp"><div class="who">${esc(nm(s,o))}<span class="chip ${s.turn===o&&s.phase==='play'?'on':''}">${oppN} card${oppN===1?'':'s'}</span></div>
+    <div class="backs" aria-hidden="true">${Array.from({length:Math.min(oppN,18)},()=>backH()).join('')}</div>${kapuRowH(s,o)}</section>
+  <section class="center">
+    <div class="pile"><button id="deck" class="${canDraw?'live':''}" data-act="${s.pending?'take':'draw'}" ${canDraw?'':'disabled'} aria-label="${s.pending?PEND[s.pending.v].btn(s):'Draw a card'}"><span class="deckstack">${backH()}${backH()}${backH()}</span></button>
+      <span class="mut">${canDraw?(s.pending?(s.pending.v==='pele'?`Tap to take ${s.pending.n}`:'Tap to accept'):'Tap to draw'):s.deck.length+' left'}</span></div>
+    <div class="pile"><div class="discard">${pile.map((c,i)=>cardH(c,'',i===pile.length-1?`data-cid="${c.id}"`:'','span',`transform:translate(${(rnd(c.id)-.5)*10}px,${(rnd(c.id+7)-.5)*8}px) rotate(${(s.lifted===c.id?90:0)+(rnd(c.id+3)-.5)*14}deg)`)).join('')}</div>
+      <span class="colorchip"><i style="background:${SU[s.color][1]}"></i>${SU[s.color][0]}</span></div>
+  </section>
+  ${helpers?chainH(s,p):''}
+  <p class="status">${status}</p>
+  ${banners.length?`<div class="banner">${banners.join('')}</div>`:''}
+  <p class="log mut">${esc(s.log?.[0]||'')}</p>
+  ${note?`<p class="note">${esc(note)}</p>`:''}
+  ${(()=>{const a=`${sel.length?`<button class="btn" data-act="playsel" ${set?'':'disabled'}>${set?setLbl:'Not a valid set yet'}</button><button class="btn ghost" data-act="unsel">Cancel</button>`:''}
+    ${!sel.length&&mine&&s.pending?`<button class="btn ghost" data-act="take">${PEND[s.pending.v].btn(s)}</button>`:''}
+    ${!sel.length&&mine&&s.drawnId!=null?'<button class="btn ghost" data-act="pass">Keep it and pass</button>':''}
+`;return a.trim()?`<div class="acts">${a}</div>`:''})()}
+  <p class="hint mut">${hint}</p>
+  ${spect?'<p class="handlbl mut">Both seats are taken, so you’re watching.</p>':`<section class="hand">${hand.map((c,i)=>{const ok=canPlay(s,p,c),isSel=sel.includes(c.id),can=sel.length&&joinable(H,c);const d=i-mid;
+    const cls=isSel?'sel':!mine||!helpers?'':sel.length?(can?'ok':ok?'':'no'):(ok?'ok':'no');
+    return cardH(c,cls,`data-act="play" data-cid="${c.id}"`,'button',`--rot:${(d*step).toFixed(2)}deg;--dy:${(d*d*step*.22).toFixed(1)}px;z-index:${i}`)}).join('')}</section>
+  ${kapuRowH(s,p)}
+  <p class="handlbl mut">${mode==='local'?esc(nm(s,p))+'’s hand':'Your hand'} · ${hand.length} card${hand.length===1?'':'s'}</p>`}
+  ${s.phase==='over'?overH():''}${pend&&pend.need==='color'?pickH():''}${pend&&pend.need==='gift'?giftH(p):''}${pend&&pend.need==='cargo'?cargoH(p):''}`}
+
+function overH(){const s=S,l=s.hands[1-s.winner].length,w=esc(nm(s,s.winner)),L=esc(nm(s,1-s.winner)),unit=s.scoring==='hands'?'hands':'points';
+  const detail=s.scoring==='hands'?`That’s a hand to ${w}. ${L} was left holding ${l} card${l===1?'':'s'}.`:`${L} was left holding ${l} card${l===1?'':'s'}, worth <b>${s.pts}</b> points.`;
+  const champ=s.champ!=null,canAct=!(mode==='online'&&viewer()<0);
+  return `<div class="ov"><div class="panel" style="text-align:center"><h2>${champ?`${w} wins the match`:`${w} wins round ${s.round}`}</h2>
+  <p>${detail}${champ?` First to ${s.target} ${unit}.`:''}</p>
+  <div class="big-score">${[0,1].map(p=>`<div>${esc(nm(s,p))}<b>${s.scores[p]}</b></div>`).join('')}</div>
+  ${!champ&&s.target&&!(s.scoring==='hands'&&s.target===1)?`<p class="mut">Playing to ${s.target} ${unit}.</p>`:''}
+  ${canAct?`<div class="row" style="justify-content:center">${champ?'<button class="btn" data-act="newmatch">Start a new match</button>':'<button class="btn" data-act="newround">Deal the next round</button>'}</div>`:''}</div></div>`}
+function pickH(){return `<div class="ov"><div class="panel"><h2>Call an island</h2><div class="swatches">${CH.map(c=>`<button class="sw s-${c}" data-act="color" data-c="${c}"><span class="swa">${pat(c)}</span>${SU[c][0]}</button>`).join('')}</div>
+  <button class="btn ghost" data-act="nopick">Cancel</button></div></div>`}
+function cargoH(p){const s=S,rest=s.hands[p].filter(c=>!pend.ids.includes(c.id)&&c.v!=='sail');
+  return `<div class="ov"><div class="panel"><h2>Wa‘a: load your cargo</h2><p>Pick one card to carry with your canoe. It doesn’t have to match the pile, and its island or action takes effect.</p>
+  <div class="giftrow">${rest.map(c=>cardH(c,'',`data-act="cargo" data-gid="${c.id}"`)).join('')}</div>
+  <div class="row"><button class="btn ghost" data-act="nocargo">Sail with no cargo</button><button class="btn ghost" data-act="nopick">Cancel</button></div></div></div>`}
+function giftH(p){const s=S,k=giftCount(s,p,pend.ids,pend.cargo),rest=s.hands[p].filter(c=>!pend.ids.includes(c.id)&&c.id!==pend.cargo);
+  return `<div class="ov"><div class="panel"><h2>Ho‘okupu</h2><p>Choose ${k===1?'a card':k+' cards'} to give ${esc(nm(s,1-p))}.</p>
+  <div class="giftrow">${rest.map(c=>cardH(c,pend.gifts.includes(c.id)?'sel':'',`data-act="giftsel" data-gid="${c.id}"`)).join('')}</div>
+  <div class="row"><button class="btn" data-act="giftgo" ${pend.gifts.length===k?'':'disabled'}>Give ${pend.gifts.length}/${k}</button><button class="btn ghost" data-act="nopick">Cancel</button></div></div></div>`}
+
+function menuH(){return `<div class="ov"><div class="panel"><h2>How to play</h2><ol class="rules">
+  <li><b>Match</b> the top card by its island, a <b>neighboring island</b> in the chain, or its number or symbol. The chain on the table shows which islands are open, and the cards you can play are raised, so there’s nothing to memorize.</li>
+  <li><b>Reading a card:</b> the row of dots along the top is the island chain from Ni‘ihau to Hawai‘i, in each island’s color. The big dot is this card’s island; the two ringed dots are its neighbors. Action cards print their rule under the island name, with the card that answers it.</li>
+  <li><b>Answering:</b> Pele, Nalu, Ho‘okupu and Kapu can be answered with the same card from any island, and answers can go back and forth. Whoever stops accepts the effect. Each Kapu answer adds its own island, so the kapu grows as it goes back and forth. Accepting Pele costs your turn; accepting the others doesn’t. Wa‘a and Ānuenue can’t be answered.</li>
+  <li><b>Twins:</b> two or more of the exact same card (same island, same number or symbol) can go down together.</li>
+  <li><b>Lei:</b> three or more numbers in a row from one island (Maui 4-5-6) go down together. The first card has to fit the pile.</li>
+  <li><b>Exact match:</b> lay the exact same card that’s on top and you go again.</li>
+  <li><b>Draw instead:</b> on any turn you may draw a card instead of playing, even if you have a card that fits. If the drawn card fits you may play it right away; if not, your turn ends.</li>
+  <li><b>Scoring:</b> empty your hand to win the round. Choose how to keep score, and how far to play (first to the target wins the match): <b>Points</b>, where you score what’s left in your partner’s hand (numbers at face value, action cards 20, Ānuenue 50), or <b>Hands</b>, where each round won counts as 1.</li></ol>
+  <div class="legend">${Object.entries(ACT).map(([k,[n,d]])=>`<div>${G(k)}<span><b>${n}:</b> ${d}.</span></div>`).join('')}</div>
+  ${S&&mode&&!(mode==='online'&&viewer()<0)?`<div style="display:grid;gap:6px"><b>Scoring</b>${scoringH(S.scoring)}${targetH(S.scoring,S.target||TD[S.scoring||'points'])}<span class="mut" style="font-size:14px">Changes apply from the next round won. Scores so far stay as they are.</span></div>`:''}
+  <div class="seg" style="grid-template-columns:1fr"><button role="switch" aria-checked="${helpers}" class="${helpers?'on':''}" data-act="helpers"><b>Table helpers: ${helpers?'on':'off'}</b><span>${helpers?'Playable cards are raised, and the island chain and banners show on the table. Tap to play like a bare table.':'Plays like a real table: no raised cards, island chain or banners. Tap to turn helpers back on.'}</span></button></div>
+  <div class="row">${S&&mode?`<button class="btn ghost" data-act="reset">${confirmReset?'Tap again to start over':'New match (scores to 0)'}</button>`:''}
+  ${mode?'<button class="btn ghost" data-act="home">Change how you play</button>':''}
+  <button class="btn" data-act="closemenu">Close</button></div></div></div>`}
+
+/* ---------- motion ---------- */
+function snap(){const r=new Map();app.querySelectorAll('[data-cid]').forEach(e=>r.set(e.dataset.cid,e.getBoundingClientRect()));
+  return {rects:r,deck:document.getElementById('deck')?.getBoundingClientRect(),opp:document.getElementById('opp')?.getBoundingClientRect(),
+    hand:[...app.querySelectorAll('.hand [data-cid]')].map(e=>e.dataset.cid),top:app.querySelector('.discard [data-cid]')?.dataset.cid??null}}
+function fly(el,from,delay=0,fromOpp=false){
+  const to=el.getBoundingClientRect(),w=el.offsetWidth,h=el.offsetHeight,tf=getComputedStyle(el).transform;
+  const c=el.cloneNode(true);c.removeAttribute('data-cid');c.removeAttribute('data-act');
+  Object.assign(c.style,{position:'fixed',margin:0,left:(to.left+to.width/2-w/2)+'px',top:(to.top+to.height/2-h/2)+'px',zIndex:60});c.style.setProperty('--w',w+'px');
+  fx.appendChild(c);el.style.visibility='hidden';
+  const dx=(from.left+from.width/2)-(to.left+to.width/2),dy=(from.top+from.height/2)-(to.top+to.height/2),sc=fromOpp?.4:Math.min(from.width/to.width,1.2)||1;
+  const an=c.animate([{transform:`translate(${dx}px,${dy}px) scale(${sc}) rotate(${fromOpp?-18:12}deg)`,opacity:.85},{transform:tf==='none'?'none':tf,opacity:1}],{duration:440,delay,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});
+  an.onfinish=an.oncancel=()=>{c.remove();el.style.visibility=''}}
+function animate(before){
+  const v=viewer()+mode,now=snap();
+  if(!RM.matches&&before.top!=null&&before.viewer===v&&now.top!=null){
+    let k=0;
+    app.querySelectorAll('.hand [data-cid]').forEach(el=>{const id=el.dataset.cid,r=before.rects.get(id);
+      if(r){const n=el.getBoundingClientRect(),dx=r.left-n.left,dy=r.top-n.top;if(Math.abs(dx)+Math.abs(dy)>1){const tf=getComputedStyle(el).transform;el.animate([{transform:`translate(${dx}px,${dy}px) ${tf==='none'?'':tf}`},{transform:tf}],{duration:260,easing:'ease-out'})}}
+      else if(before.deck&&!before.hand.includes(id))fly(el,before.deck,k++*80)});
+    const tEl=app.querySelector('.discard [data-cid]');
+    if(tEl&&now.top!==before.top){const r=before.rects.get(now.top);fly(tEl,r||before.opp,0,!r)}
+  }
+  prev={...now,viewer:v};
+}
+function render(){
+  scoreH();const tableView=mode&&!loading&&!inLobby();
+  const before=tableView&&app.querySelector('.hand,.discard')?{...snap(),viewer:prev.viewer}:{rects:new Map(),hand:[],top:null,viewer:null};
+  let h;
+  if(!mode)h=homeH();
+  else if(loading)h='<div class="panel"><p>Setting the table…</p></div>';
+  else if(loc()&&inLobby())h=localSetupH();
+  else if(mode==='online'&&inLobby())h=lobbyH();
+  else h=tableH();
+  if(menu)h+=menuH();
+  const hs=app.querySelector('.hand')?.scrollLeft,ovs=app.querySelector('.ov:last-of-type')?.scrollTop,winY=scrollY;
+  app.innerHTML=h;
+  const hd=app.querySelector('.hand');if(hd&&hs)hd.scrollLeft=hs;
+  const ov=app.querySelector('.ov:last-of-type');if(ov&&ovs)ov.scrollTop=ovs;
+  if(menu&&scrollY!==winY)scrollTo(0,winY);
+  aiTick();
+  if(tableView&&app.querySelector('.hand,.discard'))animate(before);else prev={rects:new Map(),hand:[],top:null,viewer:null};
+}
+
+
+/* ---------- computer opponent ---------- */
+let aiTimer=null;
+function bestIsland(rest){let best=CH[0],bs=-1;for(const i of CH){const ok=[i,...nb(i)];const sc=rest.filter(c=>ok.includes(c.c)).length+rest.filter(c=>c.c===i).length*.5+Math.random()*.3;if(sc>bs){bs=sc;best=i}}return best}
+function evalSet(s,p,cs){
+  const H=s.hands[p],ids=cs.map(x=>x.id),rest=H.filter(x=>!ids.includes(x.id)),c=cs[0],n=cs.length,oppLen=s.hands[1-p].length,extra={};
+  let sc=cs.reduce((a,x)=>a+pts(x),0)+(n-1)*14;
+  if(!rest.length)return{sc:1e4,extra:c.c==='w'?{color:CH[0]}:{}};
+  if(!s.pending&&same(c,topCard(s)))sc+=12;
+  let ec=c;
+  if(c.v==='sail'){const cg=rest.filter(x=>!['sail','wild','gift','nalu'].includes(x.v)).sort((a,b)=>pts(b)-pts(a))[0];if(cg){extra.cargo=cg.id;sc+=pts(cg)+8;ec=cg}else extra.cargo=null}
+  const left=rest.filter(x=>x.id!==extra.cargo);
+  if(ec.c==='w'){extra.color=bestIsland(left);if(c.c==='w')sc-=45}
+  if(ec.v==='pele')sc+=10+(oppLen<=3?25:0);
+  if(ec.v==='nalu'){const d=left.length-oppLen;sc+=d>=2?25+d*5:-80}
+  if(ec.v==='gift'){const k=Math.max(0,Math.min(ec===c?n:1,left.length-1));const g=left.filter(x=>x.c!=='w').sort((a,b)=>pts(b)-pts(a)).slice(0,k);extra.gifts=g.map(x=>x.id);sc+=g.reduce((a,x)=>a+pts(x),0)}
+  if(ec.v==='kapu')sc+=8;
+  return{sc,extra}}
+function aiMove(s){const p=1,H=s.hands[p];
+  if(s.pending){const pd=s.pending,pe=H.filter(c=>canPlay(s,p,c));if(!pe.length)return{kind:'take'};
+    let want=true;
+    if(pd.v==='nalu'){const after=H.length-1,opp=s.hands[1-p].length;want=pd.n%2?opp>=after:after>opp+1}
+    if(pd.v==='kapu'){const ks=kIsl(pd.cards);want=H.some(c=>ks.includes(c.c))||Math.random()<.6}
+    if(!want)return{kind:'take'};
+    const g=pd.v==='pele'?pe.map(c=>pe.filter(x=>same(x,c))).sort((a,b)=>b.length-a.length)[0]:[pe.sort((a,b)=>pts(a)-pts(b))[0]];return{ids:g.map(c=>c.id),extra:{}}}
+  const cands=[];
+  for(const c of H.filter(c=>canPlay(s,p,c))){cands.push([c]);const tw=H.filter(x=>same(x,c));if(tw.length>1)cands.push(tw)}
+  for(const c of H.filter(num)){const run=[c];let v=+c.v;for(;;){const nx=H.find(x=>x.c===c.c&&num(x)&&+x.v===v+1);if(!nx)break;run.push(nx);v++;if(run.length>=3)cands.push([...run])}}
+  let best=null;
+  for(const cs of cands){const ids=cs.map(x=>x.id);if(!setOf(s,p,ids))continue;const ev=evalSet(s,p,cs);if(!best||ev.sc>best.sc)best={...ev,ids}}
+  if(!best||(best.sc<-30&&s.drawnId==null))return s.drawnId!=null?{kind:'pass'}:{kind:'draw'};
+  return{ids:best.ids,extra:best.extra}}
+function aiTick(){
+  if(mode!=='cpu'||!S||S.phase!=='play'||S.turn!==1||S.ai!==1||aiTimer||pend||menu)return;
+  aiTimer=setTimeout(()=>{aiTimer=null;if(mode!=='cpu'||!S||S.phase!=='play'||S.turn!==1)return;
+    const m=aiMove(S);commit(m.kind?act(1,m.kind):act(1,'play',m.ids,m.extra))},RM.matches?400:1000)}
+/* ---------- events ---------- */
+function startPlay(ids){pend={ids};advance()}
+function advance(){const p=viewer(),cs=setOf(S,p,pend.ids);if(!cs){pend=null;render();return}
+  const H=S.hands[p];
+  if(cs[0].v==='sail'&&pend.cargo===undefined){if(H.some(x=>!pend.ids.includes(x.id)&&x.v!=='sail')){pend.need='cargo';render();return}pend.cargo=null}
+  const ec=pend.cargo!=null?H.find(x=>x.id===pend.cargo):cs[0];
+  if(ec.c==='w'&&!pend.color){pend.need='color';render();return}
+  if(!pend.gifts&&giftCount(S,p,pend.ids,pend.cargo)>0){pend.gifts=[];pend.need='gift';render();return}
+  const x={color:pend.color,cargo:pend.cargo,gifts:pend.gifts||[]},ids=pend.ids;pend=null;note='';commit(act(p,'play',ids,x))}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act,p=viewer();
+  if(a!=='reset')confirmReset=false;
+  if(mode==='online'&&S&&S.phase!=='lobby'&&link!=='on'&&['play','playsel','draw','take','pass','newround','newmatch','color','cargo','nocargo','giftgo','deal'].includes(a)){note='Your partner’s phone isn’t connected right now. Moves will work again as soon as it reconnects.';render();return}
+  switch(a){
+    case 'menu':menu=true;render();break;
+    case 'closemenu':menu=false;render();break;
+    case 'helpers':helpers=!helpers;try{localStorage.setItem('huakai-helpers',helpers?'on':'off')}catch(x){}render();break;
+    case 'home':case 'switch':{clearTimeout(aiTimer);aiTimer=null;menu=false;note='';const was=mode;if(mode==='online')closePeer();mode=null;S=null;role=null;sel=[];pend=null;
+      if(a==='switch'){if(was==='online'){mode='local';loadLocal()}else{goOnline();return}}render();break}
+    case 'online':goOnline();break;
+    case 'local':case 'cpu':mode=a;note='';S=null;loadLocal();render();break;
+    case 'startlocal':{const cpu=mode==='cpu',n1=document.getElementById('p1').value.trim()||(cpu?'Player':'Player 1'),n2=cpu?'Computer':(document.getElementById('p2').value.trim()||'Player 2');
+      const s={v:1,names:[n1,n2],ai:cpu?1:undefined,scores:[0,0],round:0,phase:'lobby',scoring:setupScoring,target:setupTarget};deal(s);S=s;cover=!cpu;saveLocal();render();break}
+    case 'uncover':cover=false;saveLocal();render();break;
+    case 'host':hostTable();break;
+    case 'join':joinTable();break;
+    case 'leavetable':leaveTable();break;
+    case 'target':{const t=+b.dataset.t;if(!S||(loc()&&inLobby())){setupTarget=t;render();break}
+      const s=structuredClone(S);if(s.target===t)break;s.target=t;if(loc()){s.v=(S.v||0)+1;S=s;saveLocal();render()}else setOnline(s);break}
+    case 'scoring':{const m=b.dataset.m==='hands'?'hands':'points';if(!S||(loc()&&inLobby())){setupScoring=m;setupTarget=TD[m];render();break}
+      const s=structuredClone(S);if(s.scoring===m)break;s.scoring=m;s.target=TD[m];if(loc()){s.v=(S.v||0)+1;S=s;saveLocal();render()}else setOnline(s);break}
+    case 'deal':{const s=structuredClone(S);deal(s);setOnline(s);break}
+    case 'reset':if(!confirmReset){confirmReset=true;render();break}confirmReset=false;menu=false;
+      if(loc()){const s={v:(S.v||0)+1,names:S.names,ai:S.ai,scores:[0,0],round:0,phase:'lobby',scoring:S.scoring,target:S.target};deal(s);S=s;cover=mode==='local';saveLocal();render()}
+      else{const s=structuredClone(S);s.scores=[0,0];s.round=0;s.starter=null;if(s.names[1])deal(s);else s.phase='lobby';setOnline(s)}break;
+    case 'play':{if(p<0||S.turn!==p||S.phase!=='play')return;note='';const H=S.hands[p],id=+b.dataset.cid,c=H.find(x=>x.id===id);if(!c)return;
+      if(sel.includes(id)){sel=sel.filter(x=>x!==id);render();break}
+      if(sel.length&&joinable(H,c)){sel.push(id);render();break}
+      if(!canPlay(S,p,c)){note=S.pending?'Right now you can only answer with the same card, or accept.':'That card can’t be played on this pile.';render();break}
+      if(hasCombo(H,c)&&!S.pending){sel=[id];render()}else if(hasCombo(H,c)&&H.some(x=>x.id!==id&&same(x,c))){sel=[id];render()}else{sel=[];startPlay([id])}break}
+    case 'playsel':{const ids=[...sel];sel=[];startPlay(ids);break}
+    case 'unsel':sel=[];render();break;
+    case 'color':pend.color=b.dataset.c;advance();break;
+    case 'cargo':pend.cargo=+b.dataset.gid;advance();break;
+    case 'nocargo':pend.cargo=null;advance();break;
+    case 'giftsel':{const id=+b.dataset.gid,k=giftCount(S,p,pend.ids,pend.cargo);if(pend.gifts.includes(id))pend.gifts=pend.gifts.filter(x=>x!==id);else if(pend.gifts.length<k)pend.gifts.push(id);render();break}
+    case 'giftgo':pend.need=null;{const x={color:pend.color,cargo:pend.cargo,gifts:pend.gifts},ids=pend.ids;pend=null;note='';commit(act(p,'play',ids,x))}break;
+    case 'nopick':pend=null;render();break;
+    case 'draw':case 'take':case 'pass':case 'newround':case 'newmatch':if(p<0)return;note='';sel=[];
+      commit(act(p,a));break;
+  }
+});
+
+/* ---------- boot ---------- */
+function start(d){
+  if(d&&(d.mode==='local'||d.mode==='cpu')){mode=d.mode;if(d.S){S=d.S;cover=!!d.cover}else loadLocal()}
+  else if(d&&d.mode==='online'){goOnline();return}
+  else{try{if(JSON.parse(localStorage.getItem(OKEY)||'null')?.role){goOnline();return}}catch(e){}}
+  render()}
+{let d={};try{d=JSON.parse(sessionStorage.getItem('huakai-mode')||'{}')}catch(e){}start(d)}
+addEventListener('pagehide',()=>{try{sessionStorage.setItem('huakai-mode',JSON.stringify({mode}))}catch(e){}});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body></html>
