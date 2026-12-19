@@ -243,11 +243,12 @@ function canPlay(s,p,c){
   if(s.drawnId!=null&&c.id!==s.drawnId)return false;
   if(c.c==='w'||c.c===s.color||nb(s.color).includes(c.c))return true;
   const t=topCard(s);return t.c!=='w'&&c.v===t.v}
+const leiWin=cs=>{const ix=cs.map(x=>CH.indexOf(x.c));return Math.max(...ix)-Math.min(...ix)<=2};
 function setOf(s,p,ids){ // returns ordered cards or null
   const h=s.hands[p],cs=ids.map(id=>h.find(c=>c.id===id));if(!cs.length||cs.some(x=>!x))return null;
   if(cs.length===1)return canPlay(s,p,cs[0])?cs:null;
   if(cs.every(x=>same(x,cs[0])))return canPlay(s,p,cs[0])?cs:null;
-  if(cs.length>=3&&cs.every(x=>num(x)&&x.c===cs[0].c)){const o=[...cs].sort((a,b)=>a.v-b.v);
+  if(cs.length>=3&&cs.every(x=>num(x))&&leiWin(cs)){const o=[...cs].sort((a,b)=>a.v-b.v);
     if(o.every((x,i)=>i===0||+x.v===+o[i-1].v+1)){if(canPlay(s,p,o[0]))return o;if(canPlay(s,p,o[o.length-1]))return o.reverse()}}
   return null}
 function drawOne(s){if(!s.deck.length){if(s.discard.length<2)return null;const t=s.discard.pop();s.deck=shuffle(s.discard);s.discard=[t]}return s.deck.pop()}
@@ -270,7 +271,7 @@ function act(p,kind,arg,extra={}){
     for(const x of [...cs,...(cargo?[cargo]:[])]){h.splice(h.indexOf(x),1);if(x.v==='kapu')kst.push(x);else{s.discard.push(x);lastD=x}}
     if(ec.c==='w')s.color=extra.color;else if(lastD)s.color=lastD.c;s.drawnId=null;
     const kind2=n>1&&num(c)&&!same(cs[0],cs[1])?'lei':n>1?'twins':'one';
-    let t=`${nm(s,p)} played ${kind2==='lei'?`a lei: ${SU[c.c][0]} ${cs.map(x=>x.v).join('-')}`:(n>1?n+' × ':'')+label(c)}`;
+    let t=`${nm(s,p)} played ${kind2==='lei'?`a lei: ${cs.map(x=>SU[x.c][0]+' '+PIC[x.v-1][0]).join(', ')}`:(n>1?n+' × ':'')+label(c)}`;
     if(cargo)t+=`, carrying ${label(cargo)}`;
     if(ec.c==='w'){t+=`, calling ${SU[extra.color][0]}`;if(s.kp[0].length||s.kp[1].length){t+='. Every kapu is lifted';s.discard.unshift(...s.kp[0],...s.kp[1]);s.kp=[[],[]];s.lifted=lastD?.id??null}}
     const ans=s.pending&&s.pending.v===ec.v;
@@ -355,11 +356,11 @@ function joinTable(){myName=(document.getElementById('pname')?.value||'').trim()
   role='guest';code=c;S=null;saveOnline();connect()}
 function leaveTable(){try{if(conn&&conn.open&&role==='host')conn.send({t:'bye'})}catch(e){}closePeer();try{localStorage.removeItem(OKEY)}catch(e){}role=null;code=null;S=null;note='';render()}
 /* ---------- selection helpers ---------- */
-function leiPossible(h,c){if(!num(c))return false;const vs=new Set(h.filter(x=>x.c===c.c&&num(x)).map(x=>+x.v));let lo=+c.v,hi=+c.v;while(vs.has(lo-1))lo--;while(vs.has(hi+1))hi++;return hi-lo>=2}
+function leiPossible(h,c){if(!num(c))return false;const ci=CH.indexOf(c.c);for(let w=Math.max(0,ci-2);w<=Math.min(ci,CH.length-3);w++){const al=CH.slice(w,w+3),vs=new Set(h.filter(x=>num(x)&&al.includes(x.c)).map(x=>+x.v));let lo=+c.v,hi=+c.v;while(vs.has(lo-1))lo--;while(vs.has(hi+1))hi++;if(hi-lo>=2)return true}return false}
 function hasCombo(h,c){return h.some(x=>x.id!==c.id&&same(x,c))||leiPossible(h,c)}
 function joinable(h,c){if(!sel.length||sel.includes(c.id))return false;const cs=sel.map(id=>h.find(x=>x.id===id));const b=cs[0];
   if(cs.every(x=>same(x,b))&&same(c,b))return true;
-  return num(c)&&cs.every(x=>num(x)&&x.c===c.c)&&!cs.some(x=>x.v===c.v)}
+  return num(c)&&cs.every(x=>num(x))&&!cs.some(x=>x.v===c.v)&&leiWin([...cs,c])}
 
 const PEND={
   pele:{ask:s=>`Answer with Pele, or take ${s.pending.n}`,btn:s=>`Take ${s.pending.n} cards`,ban:s=>`Pele: ${s.pending.n} cards waiting for ${esc(nm(s,s.turn))}`},
@@ -437,7 +438,7 @@ function tableH(){
   if(helpers)for(const x of [0,1])if(s.kp[x].length)banners.push(`<span class="hot">Kapu: ${esc(nm(s,x))} can’t play ${isl(kIsl(s.kp[x]))} until an Ānuenue is played</span>`);
   let hint='';
   if(!helpers)hint='';
-  else if(mine&&sel.length)hint=set?'Tap more matching cards to add them, or play.':'Add cards: twins of the exact same card, or 3+ pictures in a row from one island.';
+  else if(mine&&sel.length)hint=set?'Tap more matching cards to add them, or play.':'Add cards: twins of the exact same card, or 3+ pictures in a row from one island and its neighbors.';
   else if(mine&&!s.pending&&s.drawnId==null&&introTips(s))hint='Play a raised card, or tap the deck to draw instead. Twins and lei runs light up when you tap one.';
   return `<section class="opp" id="opp"><div class="who">${esc(nm(s,o))}<span class="chip ${s.turn===o&&s.phase==='play'?'on':''}">${oppN} card${oppN===1?'':'s'}</span></div>
     <div class="backs" aria-hidden="true">${Array.from({length:Math.min(oppN,18)},()=>backH()).join('')}</div>${kapuRowH(s,o)}</section>
@@ -488,7 +489,7 @@ function menuH(){return `<div class="ov"><div class="panel"><h2>How to play</h2>
   <li><b>Reading a card:</b> the row of dots along the top is the island chain from Ni‘ihau to Hawai‘i, in each island’s color. The big dot is this card’s island; the two ringed dots are its neighbors. Action cards print their rule under the island name, with the card that answers it.</li>
   <li><b>Answering:</b> Pele, Nalu, Ho‘okupu and Kapu can be answered with the same card from any island, and answers can go back and forth. Whoever stops accepts the effect. Each Kapu answer adds its own island, so the kapu grows as it goes back and forth. Accepting Pele costs your turn; accepting the others doesn’t. Wa‘a and Ānuenue can’t be answered.</li>
   <li><b>Twins:</b> two or more of the exact same card (same island, same picture) can go down together.</li>
-  <li><b>Lei:</b> three or more pictures in a row along the journey from one island (Maui He‘e, Niu, Kalo) go down together. The first card has to fit the pile.</li>
+  <li><b>Lei:</b> three or more pictures in a row along the journey, from one island and its neighbors (Lāna‘i He‘e, Maui Niu, Kaho‘olawe Kalo), go down together. The first card has to fit the pile.</li>
   <li><b>Exact match:</b> lay the exact same card that’s on top and you go again.</li>
   <li><b>Draw instead:</b> on any turn you may draw a card instead of playing, even if you have a card that fits. If the drawn card fits you may play it right away; if not, your turn ends.</li>
   <li><b>Scoring:</b> empty your hand to win the round. Choose how to keep score, and how far to play (first to the target wins the match): <b>Points</b>, where you score what’s left in your partner’s hand (picture cards count their dots, action cards 20, Ānuenue 50), or <b>Hands</b>, where each round won counts as 1.</li></ol>
@@ -569,7 +570,7 @@ function aiMove(s){const p=1,H=s.hands[p];
     const g=pd.v==='pele'?pe.map(c=>pe.filter(x=>same(x,c))).sort((a,b)=>b.length-a.length)[0]:[pe.sort((a,b)=>pts(a)-pts(b))[0]];return{ids:g.map(c=>c.id),extra:{}}}
   const cands=[];
   for(const c of H.filter(c=>canPlay(s,p,c))){cands.push([c]);const tw=H.filter(x=>same(x,c));if(tw.length>1)cands.push(tw)}
-  for(const c of H.filter(num)){const run=[c];let v=+c.v;for(;;){const nx=H.find(x=>x.c===c.c&&num(x)&&+x.v===v+1);if(!nx)break;run.push(nx);v++;if(run.length>=3)cands.push([...run])}}
+  for(const c of H.filter(num))for(let w=0;w<=CH.length-3;w++){const al=CH.slice(w,w+3);if(!al.includes(c.c))continue;const run=[c];let v=+c.v;for(;;){const ms=H.filter(x=>al.includes(x.c)&&num(x)&&+x.v===v+1);if(!ms.length)break;run.push(ms.find(x=>x.c===c.c)||ms[0]);v++;if(run.length>=3)cands.push([...run])}}
   let best=null;
   for(const cs of cands){const ids=cs.map(x=>x.id);if(!setOf(s,p,ids))continue;const ev=evalSet(s,p,cs);if(!best||ev.sc>best.sc)best={...ev,ids}}
   if(!best||(best.sc<-30&&s.drawnId==null))return s.drawnId!=null?{kind:'pass'}:{kind:'draw'};
