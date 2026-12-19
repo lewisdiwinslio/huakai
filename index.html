@@ -207,6 +207,8 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)');
 const num=c=>/^\d$/.test(c.v);
 let mode=null,S=null,peer=null,conn=null,role=null,code=null,link='off',retry=null,names={},cover=false,sel=[],pend=null,loading=false,note='',menu=false,confirmReset=false,unsub=null;
 let helpers=true;try{helpers=localStorage.getItem('huakai-helpers')!=='off'}catch(e){}
+let seenRounds=0,lastRk='';try{seenRounds=+localStorage.getItem('huakai-seen')||0}catch(e){}
+function introTips(s){const k=s.round+'|'+(s.discard[0]?.id);if(k!==lastRk){if(lastRk){seenRounds++;try{localStorage.setItem('huakai-seen',seenRounds)}catch(e){}}lastRk=k}return seenRounds<2}
 let prev={rects:new Map(),hand:[],viewer:null,top:null,deck:null,opp:null};
 
 const G=(k,cls='gl')=>`<svg class="${cls}" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-${k}"/></svg>`;
@@ -412,7 +414,7 @@ function coverH(){const s=S;return `<div class="panel" style="text-align:center;
 
 const rnd=id=>(((id*2654435761)>>>0)%1000)/1000;
 function chainH(s,p){const hop=nb(s.color);return `<div class="chain" aria-label="Island chain">${CH.map(c=>`<span class="isle s-${c} ${c===s.color?'cur':hop.includes(c)?'hop':''} ${s.kp&&s.kp[p].some(k=>k.c===c)?'kapu':''}"><i></i>${SU[c][0]}</span>`).join('')}</div>
-  <p class="chainlbl mut">Play the same island, a highlighted neighbor, or the same picture.</p>`}
+  ${introTips(s)?'<p class="chainlbl mut">Play the same island, a highlighted neighbor, or the same picture.</p>':''}`}
 function tableH(){
   const s=S,online=mode==='online';let p=viewer();const spect=online&&p<0;if(spect)p=0;const o=1-p;
   if(!online&&cover&&s.phase==='play')return coverH();
@@ -436,7 +438,7 @@ function tableH(){
   let hint='';
   if(!helpers)hint='';
   else if(mine&&sel.length)hint=set?'Tap more matching cards to add them, or play.':'Add cards: twins of the exact same card, or 3+ pictures in a row from one island.';
-  else if(mine&&!s.pending&&s.drawnId==null)hint='Play a raised card, or tap the deck to draw instead. Twins and lei runs light up when you tap one.';
+  else if(mine&&!s.pending&&s.drawnId==null&&introTips(s))hint='Play a raised card, or tap the deck to draw instead. Twins and lei runs light up when you tap one.';
   return `<section class="opp" id="opp"><div class="who">${esc(nm(s,o))}<span class="chip ${s.turn===o&&s.phase==='play'?'on':''}">${oppN} card${oppN===1?'':'s'}</span></div>
     <div class="backs" aria-hidden="true">${Array.from({length:Math.min(oppN,18)},()=>backH()).join('')}</div>${kapuRowH(s,o)}</section>
   <section class="center">
@@ -445,6 +447,7 @@ function tableH(){
     <div class="pile"><div class="discard">${pile.map((c,i)=>cardH(c,'',i===pile.length-1?`data-cid="${c.id}"`:'','span',`transform:translate(${(rnd(c.id)-.5)*10}px,${(rnd(c.id+7)-.5)*8}px) rotate(${(s.lifted===c.id?90:0)+(rnd(c.id+3)-.5)*14}deg)`)).join('')}</div>
       <span class="colorchip"><i style="background:${SU[s.color][1]}"></i>${SU[s.color][0]}</span></div>
   </section>
+  ${spect?'':kapuRowH(s,p)}
   ${helpers?chainH(s,p):''}
   <p class="status">${status}</p>
   ${banners.length?`<div class="banner">${banners.join('')}</div>`:''}
@@ -458,7 +461,6 @@ function tableH(){
   ${spect?'<p class="handlbl mut">Both seats are taken, so you’re watching.</p>':`<section class="hand">${hand.map((c,i)=>{const ok=canPlay(s,p,c),isSel=sel.includes(c.id),can=sel.length&&joinable(H,c);const d=i-mid;
     const cls=isSel?'sel':!mine||!helpers?'':sel.length?(can?'ok':ok?'':'no'):(ok?'ok':'no');
     return cardH(c,cls,`data-act="play" data-cid="${c.id}"`,'button',`--rot:${(d*step).toFixed(2)}deg;--dy:${(d*d*step*.22).toFixed(1)}px;z-index:${i}`)}).join('')}</section>
-  ${kapuRowH(s,p)}
   <p class="handlbl mut">${mode==='local'?esc(nm(s,p))+'’s hand':'Your hand'} · ${hand.length} card${hand.length===1?'':'s'}</p>`}
   ${s.phase==='over'?overH():''}${pend&&pend.need==='color'?pickH():''}${pend&&pend.need==='gift'?giftH(p):''}${pend&&pend.need==='cargo'?cargoH(p):''}`}
 
