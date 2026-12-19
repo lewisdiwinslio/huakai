@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Huaka‘i</title>
-<meta name="description" content="Huaka‘i is a two-player island card game played at one shared table from two phones, or by passing one phone. Its eight suits are the eight main Hawaiian islands, each with its own kapa-cloth pattern, plus original cards: Pele, Wa‘a, Nalu, Ho‘okupu, Kapu and the Ānuenue rainbow wild. Players match an island, its neighbor in the chain, or the picture, and lay twins and lei runs to empty their hand first.">
+<meta name="description" content="Huaka‘i is a two-player island card game played at one shared table from two phones, or by passing one phone. Its eight suits are the eight main Hawaiian islands, each with its own kapa-cloth pattern, plus original cards: Pele, Wa‘a, Nalu, Ho‘okupu, Kapu and the Ānuenue rainbow wild. Players match an island, a neighboring island, or the picture, and lay twins and lei runs to empty their hand first.">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#F2ECE1"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png">
 <style>@font-face{font-family:"Alfa Slab One";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/alfa-slab-one-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Alfa Slab One";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/alfa-slab-one-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Nunito";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/nunito-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Nunito";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/nunito-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Nunito";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/nunito-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Nunito";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/nunito-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Nunito";font-style:normal;font-weight:800;font-display:swap;src:url(fonts/nunito-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Nunito";font-style:normal;font-weight:800;font-display:swap;src:url(fonts/nunito-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}</style>
 <style>
@@ -232,7 +232,7 @@ function newDeck(){const d=[];let id=0;const add=(c,v)=>d.push({id:id++,c,v});
   for(let k=0;k<6;k++)add('w','wild');return shuffle(d)}
 const topCard=s=>s.discard[s.discard.length-1];
 const same=(a,b)=>a.c===b.c&&a.v===b.v;
-const nb=c=>{const i=CH.indexOf(c);return [CH[i-1],CH[i+1]].filter(Boolean)};
+const NBR={ni:['ka'],ka:['ni','oa'],oa:['ka','mo'],mo:['oa','la','ma'],la:['mo','ma','kh'],ma:['mo','la','kh','hi'],kh:['la','ma'],hi:['ma']};const nb=c=>NBR[c]||[];const GRP=CH.map(x=>[x,...nb(x)]);
 const pts=c=>c.c==='w'?50:num(c)?+c.v:20;
 const kapuOn=(s,p,c)=>c.c!=='w'&&s.kp&&s.kp[p].some(k=>k.c===c.c);
 const kIsl=cards=>[...new Set(cards.map(c=>c.c))];
@@ -243,7 +243,7 @@ function canPlay(s,p,c){
   if(s.drawnId!=null&&c.id!==s.drawnId)return false;
   if(c.c==='w'||c.c===s.color||nb(s.color).includes(c.c))return true;
   const t=topCard(s);return t.c!=='w'&&c.v===t.v}
-const leiWin=cs=>{const ix=cs.map(x=>CH.indexOf(x.c));return Math.max(...ix)-Math.min(...ix)<=2};
+const leiWin=cs=>GRP.some(g=>cs.every(x=>g.includes(x.c)));
 function setOf(s,p,ids){ // returns ordered cards or null
   const h=s.hands[p],cs=ids.map(id=>h.find(c=>c.id===id));if(!cs.length||cs.some(x=>!x))return null;
   if(cs.length===1)return canPlay(s,p,cs[0])?cs:null;
@@ -356,7 +356,7 @@ function joinTable(){myName=(document.getElementById('pname')?.value||'').trim()
   role='guest';code=c;S=null;saveOnline();connect()}
 function leaveTable(){try{if(conn&&conn.open&&role==='host')conn.send({t:'bye'})}catch(e){}closePeer();try{localStorage.removeItem(OKEY)}catch(e){}role=null;code=null;S=null;note='';render()}
 /* ---------- selection helpers ---------- */
-function leiPossible(h,c){if(!num(c))return false;const ci=CH.indexOf(c.c);for(let w=Math.max(0,ci-2);w<=Math.min(ci,CH.length-3);w++){const al=CH.slice(w,w+3),vs=new Set(h.filter(x=>num(x)&&al.includes(x.c)).map(x=>+x.v));let lo=+c.v,hi=+c.v;while(vs.has(lo-1))lo--;while(vs.has(hi+1))hi++;if(hi-lo>=2)return true}return false}
+function leiPossible(h,c){if(!num(c))return false;for(const al of GRP){if(!al.includes(c.c))continue;const vs=new Set(h.filter(x=>num(x)&&al.includes(x.c)).map(x=>+x.v));let lo=+c.v,hi=+c.v;while(vs.has(lo-1))lo--;while(vs.has(hi+1))hi++;if(hi-lo>=2)return true}return false}
 function hasCombo(h,c){return h.some(x=>x.id!==c.id&&same(x,c))||leiPossible(h,c)}
 function joinable(h,c){if(!sel.length||sel.includes(c.id))return false;const cs=sel.map(id=>h.find(x=>x.id===id));const b=cs[0];
   if(cs.every(x=>same(x,b))&&same(c,b))return true;
@@ -485,8 +485,8 @@ function giftH(p){const s=S,k=giftCount(s,p,pend.ids,pend.cargo),rest=s.hands[p]
   <div class="row"><button class="btn" data-act="giftgo" ${pend.gifts.length===k?'':'disabled'}>Give ${pend.gifts.length}/${k}</button><button class="btn ghost" data-act="nopick">Cancel</button></div></div></div>`}
 
 function menuH(){return `<div class="ov"><div class="panel"><h2>How to play</h2><ol class="rules">
-  <li><b>Match</b> the top card by its island, a <b>neighboring island</b> in the chain, or its picture. The nine pictures follow a journey in order, from Koholā to Pueo, and the dots in the corner show each one’s place (Koholā 1, Manō 2, Honu 3, He‘e 4, Niu 5, Kalo 6, ‘Ulu 7, Nēnē 8, Pueo 9). The chain on the table shows which islands are open, and the cards you can play are raised, so there’s nothing to memorize.</li>
-  <li><b>Reading a card:</b> the row of dots along the top is the island chain from Ni‘ihau to Hawai‘i, in each island’s color. The big dot is this card’s island; the two ringed dots are its neighbors. Action cards print their rule under the island name, with the card that answers it.</li>
+  <li><b>Match</b> the top card by its island, a <b>neighboring island</b>, or its picture. Neighbors follow the real channels between the islands, so Maui has four and Ni‘ihau and Hawai‘i have just one each. The nine pictures follow a journey in order, from Koholā to Pueo, and the dots in the corner show each one’s place (Koholā 1, Manō 2, Honu 3, He‘e 4, Niu 5, Kalo 6, ‘Ulu 7, Nēnē 8, Pueo 9). The chain on the table shows which islands are open, and the cards you can play are raised, so there’s nothing to memorize.</li>
+  <li><b>Reading a card:</b> the row of dots along the top is the island chain from Ni‘ihau to Hawai‘i, in each island’s color. The big dot is this card’s island; the ringed dots are its neighbors. Action cards print their rule under the island name, with the card that answers it.</li>
   <li><b>Answering:</b> Pele, Nalu, Ho‘okupu and Kapu can be answered with the same card from any island, and answers can go back and forth. Whoever stops accepts the effect. Each Kapu answer adds its own island, so the kapu grows as it goes back and forth. Accepting Pele costs your turn; accepting the others doesn’t. Wa‘a and Ānuenue can’t be answered.</li>
   <li><b>Twins:</b> two or more of the exact same card (same island, same picture) can go down together.</li>
   <li><b>Lei:</b> three or more pictures in a row along the journey, from one island and its neighbors (Lāna‘i He‘e, Maui Niu, Kaho‘olawe Kalo), go down together. The first card has to fit the pile.</li>
@@ -570,7 +570,7 @@ function aiMove(s){const p=1,H=s.hands[p];
     const g=pd.v==='pele'?pe.map(c=>pe.filter(x=>same(x,c))).sort((a,b)=>b.length-a.length)[0]:[pe.sort((a,b)=>pts(a)-pts(b))[0]];return{ids:g.map(c=>c.id),extra:{}}}
   const cands=[];
   for(const c of H.filter(c=>canPlay(s,p,c))){cands.push([c]);const tw=H.filter(x=>same(x,c));if(tw.length>1)cands.push(tw)}
-  for(const c of H.filter(num))for(let w=0;w<=CH.length-3;w++){const al=CH.slice(w,w+3);if(!al.includes(c.c))continue;const run=[c];let v=+c.v;for(;;){const ms=H.filter(x=>al.includes(x.c)&&num(x)&&+x.v===v+1);if(!ms.length)break;run.push(ms.find(x=>x.c===c.c)||ms[0]);v++;if(run.length>=3)cands.push([...run])}}
+  for(const c of H.filter(num))for(const al of GRP){if(!al.includes(c.c))continue;const run=[c];let v=+c.v;for(;;){const ms=H.filter(x=>al.includes(x.c)&&num(x)&&+x.v===v+1);if(!ms.length)break;run.push(ms.find(x=>x.c===c.c)||ms[0]);v++;if(run.length>=3)cands.push([...run])}}
   let best=null;
   for(const cs of cands){const ids=cs.map(x=>x.id);if(!setOf(s,p,ids))continue;const ev=evalSet(s,p,cs);if(!best||ev.sc>best.sc)best={...ev,ids}}
   if(!best||(best.sc<-30&&s.drawnId==null))return s.drawnId!=null?{kind:'pass'}:{kind:'draw'};
