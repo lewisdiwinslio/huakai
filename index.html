@@ -220,7 +220,7 @@ const cntH=v=>`<span class="cnt" aria-hidden="true">${[...Array(9)].map((_,i)=>`
 function cardH(c,cls='',attrs='',tag='button',st=''){
   const n=num(c),face=`<span class="plate"><i class="m-${n?PIC[c.v-1][1]:c.v}"></i></span>`,ix=n?cntH(+c.v):`<i class="ixp m-${c.v}"></i>`;
   const name=c.c==='w'?'Ānuenue':SU[c.c][0];
-  return `<${tag} class="card s-${c.c} ${n?'':'act'} ${cls}" ${attrs} style="${st}" aria-label="${esc(label(c))}"><span class="arch">${pat(c.c)}</span>${face}${ix}${c.c!=='w'?pipsH(c.c):''}<span class="isl"><svg class="islg${c.c==='w'?' wch':''}" aria-hidden="true"><use href="#isl-${c.c}"/></svg>${name}${n?'':`<small>${RULE[c.v][0]}${RULE[c.v][1]?`<br><em>${RULE[c.v][1]}</em>`:''}</small>`}</span></${tag}>`}
+  return `<${tag} class="card s-${c.c} ${n?'':'act'} ${cls}" ${attrs} style="${st}" aria-label="${esc(label(c))}"><span class="arch">${pat(c.c)}</span>${face}${ix}${c.c!=='w'?pipsH(c.c):''}<span class="isl">${c.c!=='w'?`<svg class="islg" aria-hidden="true"><use href="#isl-${c.c}"/></svg>`:''}${name}${n?'':`<small>${RULE[c.v][0]}${RULE[c.v][1]?`<br><em>${RULE[c.v][1]}</em>`:''}</small>`}</span></${tag}>`}
 const backH=(st='')=>`<span class="card back" style="${st}"><span class="arch">${pat('hi')}<svg class="chainart" viewBox="0 0 60 100" aria-hidden="true"><use href="#i-chain"/></svg></span></span>`;
 
 /* ---------- engine ---------- */
