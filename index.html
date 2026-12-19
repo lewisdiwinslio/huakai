@@ -117,9 +117,9 @@ input:focus{outline:none;border-color:var(--teal)}
 .plate i,.ixp{background:color-mix(in srgb,var(--d) 75%,#000)}
 .cnt i{background:color-mix(in srgb,var(--d) 85%,#000)}
 .card.s-w:not(.back){background:linear-gradient(160deg,color-mix(in srgb,#C95B4E 78%,#fff8ec) 0%,color-mix(in srgb,#DE8752 78%,#fff8ec) 14%,color-mix(in srgb,#DDAA4E 78%,#fff8ec) 29%,color-mix(in srgb,#7E9C6B 78%,#fff8ec) 43%,color-mix(in srgb,#5FB5A6 78%,#fff8ec) 57%,color-mix(in srgb,#6E9CC4 78%,#fff8ec) 71%,color-mix(in srgb,#9178A8 78%,#fff8ec) 86%,color-mix(in srgb,#D9939B 78%,#fff8ec) 100%)}
-.s-w .isl{color:#1E3D41}.s-w .isl small,.s-w .isl em{color:#1E3D41}.s-w .isl{text-shadow:0 0 .4em rgba(255,248,236,.7)}.s-w .ixp{background:#1E3D41}
+.s-w .isl,.s-w .isl small,.s-w .isl em{color:#1E3D41}.s-w .ixp{background:#1E3D41}
 .card.s-w:not(.back) .arch{background:conic-gradient(from 225deg at 50% 62%,#C95B4E,#DE8752,#DDAA4E,#7E9C6B,#5FB5A6,#6E9CC4,#9178A8,#D9939B 75%,#C95B4E 75%)}
-.card.s-w:not(.back) .pat{opacity:.35}
+.card.s-w:not(.back) .pat{opacity:.25}
 </style>
 <style>
 .kapus{display:flex;flex-wrap:wrap;align-items:center;gap:6px;width:100%;justify-content:center;margin:6px 0}
@@ -189,7 +189,7 @@ input:focus{outline:none;border-color:var(--teal)}
 .legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
 .legend div{display:flex;gap:12px;align-items:flex-start;font-size:14px}
 .islg{width:1.05em;height:1.05em;vertical-align:-.17em;margin-right:.28em;fill:currentColor}
-.chaintop{position:absolute;right:.75em;top:.5em;width:4em;height:2.05em;fill:#1E3D41}
+.islg.wch{width:1.9em;height:1.5em;vertical-align:-.38em;margin-right:.2em}
 .lgp{width:40px;height:40px;flex:none;margin-top:2px;background:#2B4F54;-webkit-mask:var(--m) 50% 50%/contain no-repeat;mask:var(--m) 50% 50%/contain no-repeat}
 .legend .gl{width:34px;height:34px;flex:none;color:var(--teal)}
 </style>
@@ -220,7 +220,7 @@ const cntH=v=>`<span class="cnt" aria-hidden="true">${[...Array(9)].map((_,i)=>`
 function cardH(c,cls='',attrs='',tag='button',st=''){
   const n=num(c),face=`<span class="plate"><i class="m-${n?PIC[c.v-1][1]:c.v}"></i></span>`,ix=n?cntH(+c.v):`<i class="ixp m-${c.v}"></i>`;
   const name=c.c==='w'?'Ānuenue':SU[c.c][0];
-  return `<${tag} class="card s-${c.c} ${n?'':'act'} ${cls}" ${attrs} style="${st}" aria-label="${esc(label(c))}"><span class="arch">${pat(c.c)}</span>${face}${ix}${c.c!=='w'?pipsH(c.c):'<svg class="chaintop" aria-hidden="true"><use href="#isl-w"/></svg>'}<span class="isl">${c.c!=='w'?`<svg class="islg" aria-hidden="true"><use href="#isl-${c.c}"/></svg>`:''}${name}${n?'':`<small>${RULE[c.v][0]}${RULE[c.v][1]?`<br><em>${RULE[c.v][1]}</em>`:''}</small>`}</span></${tag}>`}
+  return `<${tag} class="card s-${c.c} ${n?'':'act'} ${cls}" ${attrs} style="${st}" aria-label="${esc(label(c))}"><span class="arch">${pat(c.c)}</span>${face}${ix}${c.c!=='w'?pipsH(c.c):''}<span class="isl"><svg class="islg${c.c==='w'?' wch':''}" aria-hidden="true"><use href="#isl-${c.c}"/></svg>${name}${n?'':`<small>${RULE[c.v][0]}${RULE[c.v][1]?`<br><em>${RULE[c.v][1]}</em>`:''}</small>`}</span></${tag}>`}
 const backH=(st='')=>`<span class="card back" style="${st}"><span class="arch">${pat('hi')}<svg class="chainart" viewBox="0 0 60 100" aria-hidden="true"><use href="#i-chain"/></svg></span></span>`;
 
 /* ---------- engine ---------- */
