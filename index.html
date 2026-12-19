@@ -617,7 +617,7 @@ document.addEventListener('click',e=>{
     case 'play':{if(p<0||S.turn!==p||S.phase!=='play')return;note='';const H=S.hands[p],id=+b.dataset.cid,c=H.find(x=>x.id===id);if(!c)return;
       if(sel.includes(id)){sel=sel.filter(x=>x!==id);render();break}
       if(sel.length&&joinable(H,c)){sel.push(id);render();break}
-      if(!canPlay(S,p,c)){note=S.pending?'Right now you can only answer with the same card, or accept.':'That card can’t be played on this pile.';render();break}
+      if(!canPlay(S,p,c)){note=c.c!=='w'&&S.kp?.[p]?.some(k=>k.c===c.c)?`${SU[c.c][0]} is under kapu, so you can’t play this card until an Ānuenue is played.`:S.pending?'Right now you can only answer with the same card, or accept.':'That card can’t be played on this pile.';render();break}
       if(hasCombo(H,c)&&!S.pending){sel=[id];render()}else if(hasCombo(H,c)&&H.some(x=>x.id!==id&&same(x,c))){sel=[id];render()}else{sel=[];startPlay([id])}break}
     case 'playsel':{const ids=[...sel];sel=[];startPlay(ids);break}
     case 'unsel':sel=[];render();break;
