@@ -347,7 +347,7 @@ function connect(){
     if(e.type==='network'||e.type==='server-error'||e.type==='socket-error'||e.type==='socket-closed'){note='Can’t reach the connection service. Check your internet; it will keep trying.';render();later(connect,5000);return}
   });render()}
 function hostTable(){myName=(document.getElementById('pname')?.value||'').trim().slice(0,16)||'Player 1';try{localStorage.setItem('huakai-name',myName)}catch(e){}
-  role='host';code=genCode();S={v:1,names:[myName,''],phase:'lobby',scores:[0,0],round:0,log:[],scoring:'points',target:200};saveOnline();connect()}
+  role='host';code=genCode();S={v:1,names:[myName,''],phase:'lobby',scores:[0,0],round:0,log:[],scoring:'hands',target:1};saveOnline();connect()}
 function joinTable(){myName=(document.getElementById('pname')?.value||'').trim().slice(0,16)||'Player 2';try{localStorage.setItem('huakai-name',myName)}catch(e){}
   const c=(document.getElementById('pcode')?.value||'').toUpperCase().replace(/[^A-Z]/g,'');if(c.length!==5){note='Enter the 5-letter table code from your partner’s phone.';render();return}
   role='guest';code=c;S=null;saveOnline();connect()}
@@ -380,8 +380,8 @@ function homeH(){
   ${note?`<p class="note">${esc(note)}</p>`:''}</div>
   <div class="fan" aria-hidden="true">${demo.map((c,i)=>cardH(c,'','','span',`transform:translateX(${(i-2)*46}px) rotate(${(i-2)*11}deg)`)).join('')}</div></section>`}
 
-let setupScoring='points',setupTarget=200;
-const TG={points:[100,200,300],hands:[1,3,5,7]},TD={points:200,hands:5};
+let setupScoring='hands',setupTarget=1;
+const TG={points:[100,200,300],hands:[1,3,5,7]},TD={points:200,hands:1};
 const targetH=(m,cur)=>`<div class="tg" role="radiogroup" aria-label="Play to"><span class="mut">Play to</span>${TG[m==='hands'?'hands':'points'].map(v=>`<button role="radio" aria-checked="${v===cur}" class="${v===cur?'on':''}" data-act="target" data-t="${v}">${v}${m==='hands'?(v===1?' hand':' hands'):''}</button>`).join('')}</div>${m==='hands'&&cur===1?'<span class="mut" style="font-size:14px">No match winner. The game just keeps a running count of hands each of you has won.</span>':''}`;
 const scoringH=cur=>`<div class="seg" role="radiogroup" aria-label="Scoring"><button role="radio" aria-checked="${cur!=='hands'}" class="${cur!=='hands'?'on':''}" data-act="scoring" data-m="points"><b>Points</b><span>Win a round, score the cards left in your partner’s hand</span></button><button role="radio" aria-checked="${cur==='hands'}" class="${cur==='hands'?'on':''}" data-act="scoring" data-m="hands"><b>Hands</b><span>Each round you win counts as 1</span></button></div>`;
 function localSetupH(){const n=S?.names||['',''],cpu=mode==='cpu';return `<div class="panel"><h2>${cpu?'Against the computer':'One phone'}</h2><p class="mut">${cpu?'You play the computer. It takes a moment on each move so you can see what it plays.':'Enter your names. You’ll pass the phone after each turn, and your hand stays covered until the right person taps to see it.'}</p>
@@ -403,7 +403,7 @@ function lobbyH(){
   ${role==='host'?`<div class="codebox"><span class="mut">Table code</span><b>${esc(code)}</b><span class="mut">${on?'Your partner is here.':'Your partner taps Two phones, then enters this code under “join”.'}</span></div>`:''}
   <div style="display:grid;gap:10px"><div class="seat"><span>Seat 1</span><b>${esc(S.names[0]||'Player 1')}${role==='host'?' (you)':''}</b></div><div class="seat"><span>Seat 2</span><b>${S.names[1]?esc(S.names[1])+(role==='guest'?' (you)':''):'<span class="mut">Waiting…</span>'}</b></div></div>
   <p class="mut">${S.phase==='play'?'The game has new cards and rules, so this table needs a fresh deal. Scores carry over.':both?'You’re both here. Either of you can deal.':link==='opening'?'Opening the table…':on?'Connected.':'Waiting for your partner to connect…'}</p>
-  <div style="display:grid;gap:8px"><b>Scoring</b>${scoringH(S.scoring)}${targetH(S.scoring,S.target||TD[S.scoring||'points'])}</div>
+  <div style="display:grid;gap:8px"><b>Scoring</b>${scoringH(S.scoring)}${targetH(S.scoring,S.target||TD[S.scoring||'hands'])}</div>
   ${note?`<p class="note">${esc(note)}</p>`:''}
   <div class="row">${both?`<button class="btn" data-act="deal">Deal the cards</button>`:''}<button class="btn ghost" data-act="leavetable">Leave the table</button><button class="btn ghost" data-act="home">Back</button></div></div>`}
 
@@ -491,7 +491,7 @@ function menuH(){return `<div class="ov"><div class="panel"><h2>How to play</h2>
   <li><b>Draw instead:</b> on any turn you may draw a card instead of playing, even if you have a card that fits. If the drawn card fits you may play it right away; if not, your turn ends.</li>
   <li><b>Scoring:</b> empty your hand to win the round. Choose how to keep score, and how far to play (first to the target wins the match): <b>Points</b>, where you score what’s left in your partner’s hand (picture cards count their dots, action cards 20, Ānuenue 50), or <b>Hands</b>, where each round won counts as 1.</li></ol>
   <div class="legend">${Object.entries(ACT).map(([k,[n,d]])=>`<div><i class="lgp m-${k}"></i><span><b>${n}:</b> ${d}.</span></div>`).join('')}</div>
-  ${S&&mode&&!(mode==='online'&&viewer()<0)?`<div style="display:grid;gap:6px"><b>Scoring</b>${scoringH(S.scoring)}${targetH(S.scoring,S.target||TD[S.scoring||'points'])}<span class="mut" style="font-size:14px">Changes apply from the next round won. Scores so far stay as they are.</span></div>`:''}
+  ${S&&mode&&!(mode==='online'&&viewer()<0)?`<div style="display:grid;gap:6px"><b>Scoring</b>${scoringH(S.scoring)}${targetH(S.scoring,S.target||TD[S.scoring||'hands'])}<span class="mut" style="font-size:14px">Changes apply from the next round won. Scores so far stay as they are.</span></div>`:''}
   <div class="seg" style="grid-template-columns:1fr"><button role="switch" aria-checked="${helpers}" class="${helpers?'on':''}" data-act="helpers"><b>Table helpers: ${helpers?'on':'off'}</b><span>${helpers?'Playable cards are raised, and the island chain and banners show on the table. Tap to play like a bare table.':'Plays like a real table: no raised cards, island chain or banners. Tap to turn helpers back on.'}</span></button></div>
   <div class="row">${S&&mode?`<button class="btn ghost" data-act="reset">${confirmReset?'Tap again to start over':'New match (scores to 0)'}</button>`:''}
   ${mode?'<button class="btn ghost" data-act="home">Change how you play</button>':''}
